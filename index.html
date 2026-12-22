@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#16883b"><meta name="description" content="Family Feast Restaurant — freshly prepared meals, made with love.">
+<title>Family Feast | Fresh food, happy moments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="announcement">FRESHLY PREPARED, JUST FOR YOU <span>•</span> ORDER ONLINE</div>
+<header class="header">
+<a class="brand" href="#"><span class="mark">♨</span><span><b>FAMILY<span>FEAST</span></b><small>FRESH STARTS HERE</small></span></a>
+<nav><a class="active" href="#home">Home</a><a href="#menu">Our menu</a><a href="#offers">Special offers</a><a href="#about">About us</a></nav>
+<div class="actions"><button class="cart" id="cartOpen">Basket <b id="cartCount">0</b></button><button class="mobile" id="menuToggle" aria-label="Menu">☰</button></div>
+</header>
+<main id="home">
+<section class="hero">
+<div class="hero-copy"><label>● GOOD FOOD. GOOD MOOD.</label><h1>Good food brings<br><em>everyone</em> together.</h1><p>Freshly prepared favourites, made with care and served with a generous helping of love.</p><a class="primary" href="#menu">Explore our menu <b>→</b></a><div class="promise"><span>✦</span><div><b>Made fresh, every day</b><small>Quality ingredients. Real flavour.</small></div></div></div>
+<div class="hero-image"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1300&q=85" alt="Freshly prepared colourful restaurant meal"><div class="photo-note">✦ &nbsp; Freshness you can taste</div></div>
+</section>
+<section class="benefits"><div>✳ <b>Freshly made</b><small>Prepared with care</small></div><div>⌁ <b>Easy ordering</b><small>Your favourites, a few taps away</small></div><div>♡ <b>Made for sharing</b><small>Good food, great moments</small></div></section>
+<section class="section" id="menu"><div class="heading"><div><label>A LITTLE SOMETHING FOR EVERYONE</label><h2>Explore our menu</h2><p>Find something delicious for every craving.</p></div><a href="#popular">Discover popular meals →</a></div>
+<div class="categories"><button class="active" data-category="All">All meals</button><button data-category="Rice">Rice dishes</button><button data-category="Chicken">Chicken</button><button data-category="Sides">Sides</button><button data-category="Drinks">Drinks</button></div>
+<div class="grid">
+<article class="meal" data-category="Rice"><div class="food"><img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=700&q=85" alt="Rice dish"><span>Customer favourite</span><button data-name="Jollof rice & chicken" data-price="6500">+</button></div><div class="meal-info"><div><h3>Jollof rice & chicken</h3><p>Smoky party-style rice, tender chicken</p></div><b>₦6,500</b></div></article>
+<article class="meal" data-category="Chicken"><div class="food"><img src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=700&q=85" alt="Grilled chicken"><button data-name="Grilled chicken" data-price="7500">+</button></div><div class="meal-info"><div><h3>Grilled chicken</h3><p>Seasoned, grilled and full of flavour</p></div><b>₦7,500</b></div></article>
+<article class="meal" data-category="Rice"><div class="food"><img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=700&q=85" alt="Vegetable fried rice"><span class="orange">Fresh pick</span><button data-name="Vegetable fried rice" data-price="5500">+</button></div><div class="meal-info"><div><h3>Vegetable fried rice</h3><p>Colourful rice tossed with vegetables</p></div><b>₦5,500</b></div></article>
+<article class="meal" data-category="Sides"><div class="food"><img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=85" alt="Golden fries"><button data-name="Crispy golden fries" data-price="2500">+</button></div><div class="meal-info"><div><h3>Crispy golden fries</h3><p>Golden, crunchy and freshly made</p></div><b>₦2,500</b></div></article>
+</div><small class="disclaimer">These are starter menu examples. We will replace the sample meals and prices with Family Feast's confirmed menu.</small></section>
+<section class="offer" id="offers"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1000&q=85" alt="Fresh colourful meal"><div><label>MADE WITH LOVE AT FAMILY FEAST</label><h2>Make room for<br><em>something delicious.</em></h2><p>From everyday favourites to special treats, there's always a reason to gather around good food.</p><a href="#menu">Find your favourite →</a></div></section>
+<section class="about section" id="about"><div><label>WELCOME TO OUR TABLE</label><h2>More than a meal.<br><em>It's a family feeling.</em></h2></div><p>At Family Feast, we believe good food makes everyday moments special. We're here to serve satisfying meals, warm hospitality and a simple way to enjoy your favourites.</p></section>
+</main>
+<footer><div class="brand"><span class="mark">♨</span><span><b>FAMILY<span>FEAST</span></b><small>FRESH STARTS HERE</small></span></div><p>Good food. Good mood. Always.</p><small>© <span id="year"></span> Family Feast Restaurant. All rights reserved.</small></footer>
+<div class="drawer" id="drawer"><div class="shade" id="cartClose"></div><aside><div class="drawer-head"><h2>Your basket</h2><button id="drawerClose">×</button></div><div id="cartItems" class="cart-items"><p>Your basket is waiting for something delicious.</p></div><div class="total"><span>Total</span><b id="cartTotal">₦0</b></div><button class="primary" id="checkout">Continue to checkout →</button><small>Online checkout will be connected in a later step.</small></aside></div>
+<div class="toast" id="toast"></div><script src="app.js"></script>
+</body></html>
