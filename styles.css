@@ -1107,3 +1107,121 @@ footer > small { font-size: 9px; color: #859085; }
 
   .motion-intro { transition: none; }
 }
+/* FAMILY FEAST — CINEMATIC DISPATCH INTRO */
+
+.motion-intro {
+  background:
+    radial-gradient(ellipse at 50% 45%, #174326 0%, #091b10 48%, #020704 100%);
+  overflow: hidden;
+}
+
+.delivery-scene {
+  position: relative;
+  width: min(100vw, 760px);
+  height: min(58vw, 430px);
+  min-height: 245px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.delivery-bike {
+  position: absolute;
+  width: min(100vw, 760px);
+  height: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  left: 0;
+  bottom: 0;
+  filter: drop-shadow(0 24px 24px #0008);
+  animation: familyFeastRideIn 4s cubic-bezier(.18,.7,.2,1) both;
+}
+
+@keyframes familyFeastRideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-65vw) scale(.72);
+  }
+  18% {
+    opacity: 1;
+  }
+  48% {
+    transform: translateX(0) scale(1);
+  }
+  68% {
+    transform: translateX(2vw) translateY(-5vh) scale(1.04);
+  }
+  82% {
+    transform: translateX(7vw) translateY(-2vh) scale(.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* COSMIC BRAND TITLE */
+
+.brand-reveal {
+  font-family: "Orbitron", "Space Grotesk", sans-serif;
+  font-weight: 900;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #f4f0d8;
+  text-shadow:
+    0 0 12px #55e879,
+    0 0 32px #1cba4c,
+    0 4px 0 #794315;
+}
+
+.brand-reveal b {
+  color: #ff9a32;
+  text-shadow:
+    0 0 12px #ff9a32,
+    0 0 32px #e85b13,
+    0 4px 0 #78300c;
+}
+
+.intro-kicker,
+.motion-intro > p {
+  color: #f4f1df;
+}
+
+/* GLOWING ROAD AND PARTICLES */
+
+.road-line {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ff9b31,
+    #48ed72,
+    transparent
+  );
+  box-shadow:
+    0 0 18px #ff9b31,
+    0 0 28px #28d65c;
+}
+
+.motion-spark {
+  text-shadow: 0 0 18px currentColor;
+}
+
+/* MOBILE */
+
+@media (max-width: 560px) {
+  .delivery-scene {
+    width: 100vw;
+    height: 62vw;
+    min-height: 220px;
+  }
+
+  .delivery-bike {
+    width: 112vw;
+    max-width: none;
+    left: -6vw;
+  }
+
+  .brand-reveal {
+    font-size: clamp(30px, 8vw, 48px);
+  }
+}
