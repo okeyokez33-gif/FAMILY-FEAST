@@ -1264,3 +1264,15 @@ footer > small { font-size: 9px; color: #859085; }
     padding-bottom: 22px;
   }
 }
+/* RIDER REACTS TO TYPING */
+
+.login-rider.typing-react {
+  animation: riderTyping 0.22s ease-in-out;
+}
+
+@keyframes riderTyping {
+  0%   { transform: translateX(0) rotate(0); }
+  30%  { transform: translateX(5px) rotate(-2deg); }
+  65%  { transform: translateX(-4px) rotate(2deg); }
+  100% { transform: translateX(0) rotate(0); }
+}
