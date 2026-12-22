@@ -1225,3 +1225,42 @@ footer > small { font-size: 9px; color: #859085; }
     font-size: clamp(30px, 8vw, 48px);
   }
 }
+/* FAMILY FEAST LOGIN RIDER */
+
+.login-rider {
+  display: block;
+  width: min(260px, 75%);
+  height: 145px;
+  object-fit: contain;
+  margin: 0 auto 12px;
+  filter: drop-shadow(0 12px 14px rgba(0,0,0,.2));
+  animation: loginRiderArrive 1.4s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes loginRiderArrive {
+  0% {
+    opacity: 0;
+    transform: translateX(-100px) scale(.75);
+  }
+  75% {
+    opacity: 1;
+    transform: translateX(12px) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@media (max-width: 600px) {
+  .login-rider {
+    width: 190px;
+    height: 105px;
+    margin-bottom: 5px;
+  }
+
+  .auth-panel {
+    padding-top: 22px;
+    padding-bottom: 22px;
+  }
+}
