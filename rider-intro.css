@@ -1,0 +1,186 @@
+/* FAMILY FEAST — 3D RIDER INTRO */
+
+.motion-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 55%, rgba(28, 95, 54, .28), transparent 55%),
+    linear-gradient(135deg, #06150d, #020806 65%, #101b0e);
+  color: #fff;
+  font-family: "Space Grotesk", sans-serif;
+  text-align: center;
+}
+
+.intro-starfield {
+  position: absolute;
+  inset: 0;
+  opacity: .45;
+  background-image:
+    radial-gradient(#fff 1px, transparent 1px),
+    radial-gradient(#e9b84e 1px, transparent 1px);
+  background-size: 65px 65px, 105px 105px;
+  background-position: 0 0, 30px 40px;
+  animation: starDrift 18s linear infinite;
+}
+
+.intro-kicker {
+  position: relative;
+  z-index: 2;
+  color: #e8bd62;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 5px;
+  margin-bottom: 12px;
+  animation: introFade .9s ease both;
+}
+
+.delivery-scene {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 850px);
+  height: clamp(230px, 42vh, 390px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1000px;
+}
+
+.rider-3d {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  display: block;
+  outline: none;
+}
+
+.road-line {
+  position: absolute;
+  bottom: 14%;
+  left: 8%;
+  right: 8%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #d7ad52, #fff2bd, #d7ad52, transparent);
+  box-shadow: 0 0 18px rgba(231, 184, 79, .75);
+  animation: roadGlow 2s ease-in-out infinite alternate;
+}
+
+.motion-spark {
+  position: absolute;
+  z-index: 4;
+  color: #f4ce79;
+  font-size: 24px;
+  text-shadow: 0 0 20px #f4ce79;
+  pointer-events: none;
+  animation: sparkFloat 2.5s ease-in-out infinite;
+}
+
+.spark-one {
+  left: 13%;
+  top: 25%;
+}
+
+.spark-two {
+  right: 15%;
+  top: 35%;
+  animation-delay: .7s;
+}
+
+.spark-three {
+  right: 25%;
+  bottom: 22%;
+  animation-delay: 1.2s;
+}
+
+.brand-reveal {
+  position: relative;
+  z-index: 5;
+  margin-top: -4px;
+  font-size: clamp(34px, 7vw, 72px);
+  font-weight: 900;
+  letter-spacing: 3px;
+  line-height: 1;
+  opacity: 0;
+  transform: translateY(25px) scale(.94);
+  animation: brandReveal 1.1s 1.1s cubic-bezier(.2,.8,.2,1) forwards;
+  text-shadow: 0 5px 30px rgba(0, 0, 0, .5);
+}
+
+.brand-reveal span {
+  color: #fff;
+}
+
+.brand-reveal b {
+  color: #f0bd58;
+  font-weight: 900;
+}
+
+#motionMessage {
+  position: relative;
+  z-index: 5;
+  margin: 14px 0 0;
+  color: rgba(255, 255, 255, .75);
+  font-size: 13px;
+  letter-spacing: 2px;
+  opacity: 0;
+  animation: introFade .8s 1.7s ease forwards;
+}
+
+@keyframes starDrift {
+  from { background-position: 0 0, 30px 40px; }
+  to { background-position: 65px 65px, 135px 145px; }
+}
+
+@keyframes roadGlow {
+  from { opacity: .45; transform: scaleX(.85); }
+  to { opacity: 1; transform: scaleX(1); }
+}
+
+@keyframes sparkFloat {
+  0%, 100% { transform: translateY(0) rotate(0); opacity: .5; }
+  50% { transform: translateY(-17px) rotate(25deg); opacity: 1; }
+}
+
+@keyframes brandReveal {
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes introFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 600px) {
+  .intro-kicker {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  .delivery-scene {
+    height: 270px;
+  }
+
+  .brand-reveal {
+    font-size: 38px;
+    letter-spacing: 1px;
+  }
+
+  #motionMessage {
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-starfield,
+  .road-line,
+  .motion-spark {
+    animation: none;
+  }
+}
