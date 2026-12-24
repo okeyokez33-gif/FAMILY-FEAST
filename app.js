@@ -1,3 +1,4 @@
+/* FAMILY FEAST — Food-to-logo animation and website application */
 (() => {
   "use strict";
 
@@ -5,7 +6,6 @@
   const SUPABASE_ANON_KEY = "sb_publishable_k9FmOmLoywAJRAF3GDqJmA_eNEmlfDx";
 
   const { createClient } = window.supabase || {};
-
   if (!createClient) {
     console.error("Supabase library did not load.");
     return;
@@ -24,11 +24,12 @@
   let authMode = "login";
   let basket = [];
   let toastTimer;
-  let introTimer;
 
   document.querySelectorAll(".year").forEach(el => {
     el.textContent = new Date().getFullYear();
   });
+
+  /* STATUS AND AUTHENTICATION */
 
   function setStatus(message = "", isError = false) {
     status.textContent = message;
@@ -73,7 +74,7 @@
 
     $("authEyebrow").textContent =
       signup ? "JOIN OUR TABLE" :
-      (reset || recovery) ? "ACCOUNT RECOVERY" :
+      reset || recovery ? "ACCOUNT RECOVERY" :
       "WELCOME BACK";
 
     $("authDescription").textContent =
@@ -107,26 +108,38 @@
       (user?.email ? user.email.split("@")[0] : "there");
   }
 
+  /* FOOD-TO-LOGO ANIMATION */
+
+  function resetFoodAnimation() {
+    const stage = $("foodLogoStage");
+
+    if (!stage) return;
+
+    const freshStage = stage.cloneNode(true);
+    stage.replaceWith(freshStage);
+  }
+
   function hideIntro() {
-    if (intro) intro.classList.add("finished");
+    intro.classList.add("finished");
   }
 
   function showWelcome(name) {
-    clearTimeout(introTimer);
-
-    const message = $("motionMessage");
-    if (message) {
-      message.textContent = "Welcome to Family Feast, " + name + "!";
-    }
+    resetFoodAnimation();
 
     intro.classList.remove("finished");
+    intro.classList.add("welcome-mode");
 
-    if (typeof window.playFamilyFeastIntro === "function") {
-      window.playFamilyFeastIntro();
-    } else {
-      introTimer = window.setTimeout(hideIntro, 7600);
-    }
+    $("motionMessage").textContent =
+      "Welcome to Family Feast, " + name + "!";
+
+    window.setTimeout(() => {
+      intro.classList.add("finished");
+      intro.classList.remove("welcome-mode");
+    }, 3300);
   }
+
+  // Play the opening food animation before displaying sign-in.
+  window.setTimeout(hideIntro, 5600);
 
   function showApp(user, withWelcome = false) {
     authScreen.hidden = true;
@@ -136,15 +149,11 @@
 
     if (withWelcome) {
       showWelcome(displayName(user));
-    } else {
-      hideIntro();
     }
   }
 
-  // First visit: allow the complete scooter animation to finish.
-  introTimer = window.setTimeout(hideIntro, 7600);
+  /* SIGN-IN FORM */
 
-  // Authentication form.
   form.addEventListener("submit", async event => {
     event.preventDefault();
 
@@ -182,27 +191,20 @@
         }
 
       } else if (authMode === "reset") {
-        const { error } = await db.auth.resetPasswordForEmail(
-          email,
-          {
-            redirectTo: location.origin + "/?reset=1"
-          }
-        );
+        const { error } = await db.auth.resetPasswordForEmail(email, {
+          redirectTo: location.origin + "/?reset=1"
+        });
 
         if (error) throw error;
 
         setStatus("Password reset link sent. Check your email.");
 
       } else if (authMode === "recovery") {
-        if (password.length < 6) {
-          throw new Error("Your new password must contain at least 6 characters.");
-        }
-
         const { error } = await db.auth.updateUser({ password });
 
         if (error) throw error;
 
-        setStatus("Password updated successfully. Please sign in.");
+        setStatus("Password updated successfully. You can now sign in.");
 
         await db.auth.signOut();
         setMode("login");
@@ -223,13 +225,13 @@
         error.message || "Something went wrong. Please try again.",
         true
       );
-
     } finally {
       setBusy(false);
     }
   });
 
-  // Google authentication.
+  /* GOOGLE SIGN-IN */
+
   $("googleSignIn").addEventListener("click", async () => {
     setStatus();
 
@@ -244,11 +246,15 @@
       if (error) throw error;
 
     } catch (error) {
-      setStatus(error.message || "Google sign-in could not start.", true);
+      setStatus(
+        error.message || "Google sign-in could not start.",
+        true
+      );
     }
   });
 
-  // Logout.
+  /* LOGOUT */
+
   $("logoutButton").addEventListener("click", async () => {
     const { error } = await db.auth.signOut();
 
@@ -260,29 +266,12 @@
     appScreen.hidden = true;
     authScreen.hidden = false;
     setMode("login");
-    hideIntro();
   });
 
-  // Restore existing login and handle password recovery.
+  /* RESTORE SESSION */
+
   db.auth.getSession().then(({ data, error }) => {
-    if (error) {
-      console.error(error);
-      return;
-    }
-
-    const recoveryLink =
-      new URLSearchParams(location.search).get("reset") === "1";
-
-    if (recoveryLink && data.session) {
-      authScreen.hidden = false;
-      appScreen.hidden = true;
-      setMode("recovery");
-      setStatus("Choose a new password below.");
-
-      history.replaceState({}, document.title, location.pathname);
-      hideIntro();
-      return;
-    }
+    if (error) console.error(error);
 
     if (data.session) {
       const welcome =
@@ -292,18 +281,16 @@
 
       if (welcome) {
         history.replaceState({}, document.title, location.pathname);
+      } else {
+        hideIntro();
       }
     }
   });
 
   db.auth.onAuthStateChange((event, session) => {
     if (event === "PASSWORD_RECOVERY") {
-      authScreen.hidden = false;
-      appScreen.hidden = true;
-
       setMode("recovery");
       setStatus("Choose a new password below.");
-      hideIntro();
     }
 
     if (event === "SIGNED_OUT") {
@@ -312,7 +299,8 @@
     }
   });
 
-  // Notifications.
+  /* NOTIFICATIONS */
+
   function showToast(message) {
     const el = $("toast");
 
@@ -321,17 +309,17 @@
 
     clearTimeout(toastTimer);
 
-    toastTimer = window.setTimeout(() => {
+    toastTimer = setTimeout(() => {
       el.classList.remove("show");
     }, 2600);
   }
 
-  // Currency.
+  /* BASKET */
+
   function money(value) {
     return "₦" + Number(value).toLocaleString("en-NG");
   }
 
-  // Basket.
   function renderBasket() {
     $("cartCount").textContent = basket.reduce(
       (total, item) => total + item.qty,
@@ -347,18 +335,18 @@
 
     $("cartItems").innerHTML = basket.length
       ? basket.map((item, index) => `
-          <div class="cart-line">
-            <div>
-              <b>${item.name}</b>
-              <small>${money(item.price)} each</small>
-            </div>
-            <div class="qty">
-              <button data-change="-1" data-index="${index}" aria-label="Decrease">−</button>
-              <b>${item.qty}</b>
-              <button data-change="1" data-index="${index}" aria-label="Increase">+</button>
-            </div>
+        <div class="cart-line">
+          <div>
+            <b>${item.name}</b>
+            <small>${money(item.price)} each</small>
           </div>
-        `).join("")
+          <div class="qty">
+            <button data-change="-1" data-index="${index}">−</button>
+            <b>${item.qty}</b>
+            <button data-change="1" data-index="${index}">+</button>
+          </div>
+        </div>
+      `).join("")
       : "<p>Your basket is waiting for something delicious.</p>";
   }
 
@@ -397,6 +385,8 @@
     renderBasket();
   });
 
+  /* BASKET DRAWER */
+
   function openBasket() {
     $("drawer").classList.add("open");
   }
@@ -413,7 +403,8 @@
     showToast("Online checkout will be connected in the next stage.");
   });
 
-  // Food category filtering.
+  /* MENU FILTERS */
+
   document.querySelectorAll(".categories button").forEach(button => {
     button.addEventListener("click", () => {
       document.querySelectorAll(".categories button").forEach(item => {
@@ -430,7 +421,8 @@
     });
   });
 
-  // Mobile navigation.
+  /* MOBILE NAVIGATION */
+
   $("menuToggle").addEventListener("click", () => {
     $("mainNav").classList.toggle("mobile-open");
   });
