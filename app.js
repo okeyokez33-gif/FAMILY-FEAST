@@ -37,7 +37,6 @@
 
   function setBusy(busy) {
     submit.disabled = busy;
-
     submit.textContent = busy
       ? "Please wait…"
       : authMode === "signup"
@@ -109,19 +108,24 @@
   }
 
   function hideIntro() {
-    intro.classList.add("finished");
+    if (intro) intro.classList.add("finished");
   }
 
   function showWelcome(name) {
     clearTimeout(introTimer);
 
+    const message = $("motionMessage");
+    if (message) {
+      message.textContent = "Welcome to Family Feast, " + name + "!";
+    }
+
     intro.classList.remove("finished");
-    intro.classList.add("welcome-mode");
 
-    $("motionMessage").textContent =
-      "Welcome to Family Feast, " + name + "!";
-
-    window.setTimeout(hideIntro, 2100);
+    if (typeof window.playFamilyFeastIntro === "function") {
+      window.playFamilyFeastIntro();
+    } else {
+      introTimer = window.setTimeout(hideIntro, 7600);
+    }
   }
 
   function showApp(user, withWelcome = false) {
@@ -132,11 +136,13 @@
 
     if (withWelcome) {
       showWelcome(displayName(user));
+    } else {
+      hideIntro();
     }
   }
 
-  // First-time opening animation.
-  introTimer = window.setTimeout(hideIntro, 4700);
+  // First visit: allow the complete scooter animation to finish.
+  introTimer = window.setTimeout(hideIntro, 7600);
 
   // Authentication form.
   form.addEventListener("submit", async event => {
@@ -176,7 +182,6 @@
         }
 
       } else if (authMode === "reset") {
-
         const { error } = await db.auth.resetPasswordForEmail(
           email,
           {
@@ -189,7 +194,6 @@
         setStatus("Password reset link sent. Check your email.");
 
       } else if (authMode === "recovery") {
-
         if (password.length < 6) {
           throw new Error("Your new password must contain at least 6 characters.");
         }
@@ -204,7 +208,6 @@
         setMode("login");
 
       } else {
-
         const { data, error } = await db.auth.signInWithPassword({
           email,
           password
@@ -257,6 +260,7 @@
     appScreen.hidden = true;
     authScreen.hidden = false;
     setMode("login");
+    hideIntro();
   });
 
   // Restore existing login and handle password recovery.
@@ -276,7 +280,7 @@
       setStatus("Choose a new password below.");
 
       history.replaceState({}, document.title, location.pathname);
-
+      hideIntro();
       return;
     }
 
@@ -299,6 +303,7 @@
 
       setMode("recovery");
       setStatus("Choose a new password below.");
+      hideIntro();
     }
 
     if (event === "SIGNED_OUT") {
