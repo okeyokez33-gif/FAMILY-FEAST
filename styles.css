@@ -1,213 +1,910 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#16883b">
-  <meta name="description" content="Family Feast — delicious freshly prepared meals, made with love.">
-  <title>Family Feast | Good food, good moments</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-</head>
-<body>
-  <section id="motionIntro" class="motion-intro" aria-label="Family Feast animation">
-    <div class="intro-glow"></div>
-    <div class="intro-kicker">FRESH FOOD • HAPPY MOMENTS</div>
-    <div class="delivery-scene" aria-hidden="true">
-      <div class="road-line"></div>
-      <svg class="delivery-bike" viewBox="0 0 460 250" role="img" aria-label="Delivery rider">
-        <ellipse cx="235" cy="218" rx="175" ry="12" fill="#123b22" opacity=".13"/>
-        <g class="bike-wheels" fill="#203528" stroke="#fff" stroke-width="7">
-          <circle cx="105" cy="190" r="34"/><circle cx="335" cy="190" r="34"/>
-        </g>
-        <g fill="none" stroke="#e47d4a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M105 190 L155 135 L225 190 L335 190 L278 122 L225 190"/>
-          <path d="M278 122 L310 122 L327 145"/>
-        </g>
-        <path d="M160 128 Q190 102 229 116 L269 145 L245 171 L190 158 Z" fill="#16883b" stroke="#08652b" stroke-width="5"/>
-        <path d="M255 141 L315 141 L328 160 L270 163 Z" fill="#f4a064"/>
-        <rect x="270" y="83" width="82" height="57" rx="10" fill="#e47d4a" stroke="#fff" stroke-width="5"/>
-        <path d="M281 97h60v27h-60z" fill="#fff4e9"/>
-        <text x="311" y="115" text-anchor="middle" font-size="12" font-weight="800" fill="#08652b">FEAST</text>
-        <g class="rider">
-          <path d="M183 110 Q175 79 190 57 L229 61 Q250 84 242 115 L220 135 L191 126Z" fill="#16883b" stroke="#08652b" stroke-width="5"/>
-          <circle cx="211" cy="43" r="25" fill="#9a5b39"/>
-          <path d="M185 40 Q187 9 220 14 Q244 19 238 43 L229 37 L194 38Z" fill="#f2a35f" stroke="#08652b" stroke-width="4"/>
-          <path d="M201 48h8m12 0h5" stroke="#263b2c" stroke-width="4" stroke-linecap="round"/>
-          <path d="M190 78 L160 112 L144 130 M235 82 L264 111 L282 112" fill="none" stroke="#9a5b39" stroke-width="12" stroke-linecap="round"/>
-          <path d="M198 123 L177 155 L155 160 M224 125 L245 157 L265 158" fill="none" stroke="#263b2c" stroke-width="13" stroke-linecap="round"/>
-        </g>
-        <path d="M137 137l-15-12m15 12l-18 3" stroke="#e47d4a" stroke-width="5" stroke-linecap="round"/>
-        <path d="M85 95l-20-10m18 27l-25 2" stroke="#16883b" stroke-width="5" stroke-linecap="round"/>
-      </svg>
-      <div class="motion-spark spark-one">✦</div><div class="motion-spark spark-two">✳</div><div class="motion-spark spark-three">✦</div>
-    </div>
-    <div class="brand-reveal"><span>FAMILY</span><b>FEAST</b></div>
-    <p id="motionMessage">Good food is on the way.</p>
-  </section>
+:root {
+  --green: #16883b;
+  --dark-green: #08652b;
+  --orange: #e47d4a;
+  --ink: #202820;
+  --muted: #788078;
+  --line: #e8eee8;
+  --cream: #fbfcf8;
+}
 
-  <section id="authScreen" class="auth-screen">
-    <div class="auth-visual">
-      <div class="auth-backdrop"></div>
-      <a class="auth-brand" href="#" aria-label="Family Feast home">
-        <span class="brand-symbol">✳</span><span>FAMILY<span class="orange-text">FEAST</span></span>
-      </a>
-      <div class="auth-message">
-        <span class="eyebrow">FRESHLY MADE. MADE FOR YOU.</span>
-        <h1>Great food,<br>delivered <em>fast.</em></h1>
-        <span class="message-accent"></span>
-        <p>Your favourite meals, hot and fresh, delivered to your doorstep.</p>
-      </div>
-      <div class="auth-benefits">
-        <div class="auth-benefit"><span class="benefit-icon">⌁</span><b>Fast Delivery</b><small>On time, every time</small></div>
-        <div class="auth-benefit"><span class="benefit-icon">◇</span><b>Secure Payments</b><small>Safe and protected</small></div>
-        <div class="auth-benefit"><span class="benefit-icon">✧</span><b>Best Quality</b><small>Handpicked for you</small></div>
-      </div>
-      <div class="auth-foot">© <span class="year"></span> Family Feast Restaurant</div>
-    </div>
+* { box-sizing: border-box; }
 
-    <div class="auth-panel">
-      <div class="auth-mobile-brand"><span class="brand-symbol">✳</span> FAMILY<span class="orange-text">FEAST</span></div>
-      <div class="auth-card">
-        <div class="auth-heading">
-          <span class="eyebrow" id="authEyebrow">WELCOME BACK</span>
-          <h2 id="authTitle">Welcome back!</h2>
-          <p id="authDescription">Sign in to your Family Feast account.</p>
-        </div>
-        <form id="authForm">
-          <div class="field" id="nameField" hidden>
-            <label for="fullName">Your name</label>
-            <input id="fullName" type="text" placeholder="Enter your full name" autocomplete="name">
-          </div>
-          <div class="field">
-            <label for="email">Email</label>
-            <input id="email" type="email" placeholder="Enter your email address" autocomplete="email" required>
-          </div>
-          <div class="field" id="passwordField">
-            <label for="password">Password</label>
-            <input id="password" type="password" placeholder="Enter your password" autocomplete="current-password" minlength="6" required>
-          </div>
-          <div class="auth-options" id="authOptions">
-            <label class="remember"><input type="checkbox" id="rememberMe" checked> Remember me</label>
-            <button type="button" class="text-button" id="forgotPassword">Forgot password?</button>
-          </div>
-          <button class="auth-submit" id="authSubmit" type="submit">Sign in <span>→</span></button>
-          <p class="auth-status" id="authStatus" role="status"></p>
-        </form>
-        <div class="auth-divider" id="socialDivider"><span>OR CONTINUE WITH</span></div>
-        <button type="button" class="google-button" id="googleSignIn">
-          <svg class="google-logo" viewBox="0 0 48 48" aria-hidden="true">
-            <path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.7c3.9-3.6 6-8.8 6-15Z"/>
-            <path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.8l-6.7-5.1c-1.8 1.2-4.1 2-6.8 2-5.2 0-9.6-3.5-11.2-8.2H5.9v5.3A20 20 0 0 0 24 44Z"/>
-            <path fill="#FBBC05" d="M12.8 27.9a12 12 0 0 1 0-7.8v-5.3H5.9a20 20 0 0 0 0 18.4l6.9-5.3Z"/>
-            <path fill="#EA4335" d="M24 11.9c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 5.9 29.5 4 24 4A20 20 0 0 0 5.9 14.8l6.9 5.3c1.6-4.7 6-8.2 11.2-8.2Z"/>
-          </svg>
-          Continue with Google
-        </button>
-        <p class="auth-switch" id="authSwitchText">Don't have an account? <button type="button" id="switchAuth">Register here</button></p>
-        <p class="auth-terms">By continuing, you agree to use Family Feast responsibly.</p>
-      </div>
-    </div>
-  </section>
+html { scroll-behavior: smooth; }
 
-  <div id="appScreen" hidden>
-    <div class="announcement">FRESHLY PREPARED, JUST FOR YOU <span>•</span> ORDER ONLINE</div>
-    <header class="header">
-      <a class="brand" href="#home"><span class="brand-symbol">✳</span><span><b>FAMILY<span>FEAST</span></b><small>FRESH STARTS HERE</small></span></a>
-      <nav id="mainNav"><a class="active" href="#home">Home</a><a href="#menu">Our menu</a><a href="#offers">Special offers</a><a href="#about">About us</a></nav>
-      <div class="header-actions">
-        <span class="welcome-user" id="welcomeUser">Welcome</span>
-        <button class="cart-button" id="cartOpen">Basket <b id="cartCount">0</b></button>
-        <button class="logout-button" id="logoutButton">Log out</button>
-        <button class="mobile-menu" id="menuToggle" aria-label="Open menu">☰</button>
-      </div>
-    </header>
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: "DM Sans", sans-serif;
+}
 
-    <main id="home">
-      <section class="hero">
-        <div class="hero-copy">
-          <span class="eyebrow">● GOOD FOOD. GOOD MOOD.</span>
-          <h1>Good food brings<br><em>everyone</em> together.</h1>
-          <p>Freshly prepared favourites, made with care and served with a generous helping of love.</p>
-          <a class="primary-button" href="#menu">Explore our menu <b>→</b></a>
-          <div class="promise"><span>✦</span><div><b>Made fresh, every day</b><small>Quality ingredients. Real flavour.</small></div></div>
-        </div>
-        <div class="hero-image">
-          <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1300&q=85" alt="Freshly prepared meal">
-          <div class="photo-note">✦ &nbsp; Freshness you can taste</div>
-        </div>
-      </section>
+[hidden] { display: none !important; }
 
-      <section class="benefits">
-        <div><span>✳</span><b>Freshly made</b><small>Prepared with care</small></div>
-        <div><span>⌁</span><b>Easy ordering</b><small>Your favourites, a few taps away</small></div>
-        <div><span>♡</span><b>Made for sharing</b><small>Good food, great moments</small></div>
-      </section>
+a { text-decoration: none; color: inherit; }
 
-      <section class="section" id="menu">
-        <div class="section-heading">
-          <div><span class="eyebrow">A LITTLE SOMETHING FOR EVERYONE</span><h2>Explore our menu</h2><p>Find something delicious for every craving.</p></div>
-        </div>
-        <div class="categories">
-          <button class="active" data-category="All">All meals</button>
-          <button data-category="Rice">Rice dishes</button>
-          <button data-category="Chicken">Chicken</button>
-          <button data-category="Sides">Sides</button>
-        </div>
-        <div class="food-grid">
-          <article class="meal" data-category="Rice">
-            <div class="food-image"><img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=700&q=85" alt="Jollof rice"><span>Customer favourite</span><button data-name="Jollof rice & chicken" data-price="6500">+</button></div>
-            <div class="meal-info"><div><h3>Jollof rice & chicken</h3><p>Smoky rice with tender chicken</p></div><b>₦6,500</b></div>
-          </article>
-          <article class="meal" data-category="Chicken">
-            <div class="food-image"><img src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=700&q=85" alt="Grilled chicken"><button data-name="Grilled chicken" data-price="7500">+</button></div>
-            <div class="meal-info"><div><h3>Grilled chicken</h3><p>Seasoned and full of flavour</p></div><b>₦7,500</b></div>
-          </article>
-          <article class="meal" data-category="Rice">
-            <div class="food-image"><img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=700&q=85" alt="Vegetable fried rice"><span class="orange-tag">Fresh pick</span><button data-name="Vegetable fried rice" data-price="5500">+</button></div>
-            <div class="meal-info"><div><h3>Vegetable fried rice</h3><p>Rice tossed with fresh vegetables</p></div><b>₦5,500</b></div>
-          </article>
-          <article class="meal" data-category="Sides">
-            <div class="food-image"><img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=85" alt="French fries"><button data-name="Crispy golden fries" data-price="2500">+</button></div>
-            <div class="meal-info"><div><h3>Crispy golden fries</h3><p>Golden, crunchy and freshly made</p></div><b>₦2,500</b></div>
-          </article>
-        </div>
-        <p class="menu-note">These are sample menu items and prices. Replace them with the restaurant's confirmed menu before taking orders.</p>
-      </section>
+button, input { font: inherit; }
+button { cursor: pointer; }
 
-      <section class="offer" id="offers">
-        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1000&q=85" alt="Fresh colourful food">
-        <div><span class="eyebrow">MADE WITH LOVE AT FAMILY FEAST</span><h2>Make room for<br><em>something delicious.</em></h2><p>From everyday favourites to special treats, there's always a reason to gather around good food.</p><a href="#menu">Find your favourite →</a></div>
-      </section>
+.orange-text, .brand b span { color: var(--orange); }
 
-      <section class="about section" id="about">
-        <div><span class="eyebrow">WELCOME TO OUR TABLE</span><h2>More than a meal.<br><em>It's a family feeling.</em></h2></div>
-        <p>At Family Feast, we believe good food makes everyday moments special. We're here to serve satisfying meals, warm hospitality and a simple way to enjoy your favourites.</p>
-      </section>
-    </main>
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: .15em;
+  font-weight: 800;
+  color: var(--green);
+}
 
-    <footer>
-      <div class="brand"><span class="brand-symbol">✳</span><span><b>FAMILY<span>FEAST</span></b><small>FRESH STARTS HERE</small></span></div>
-      <p>Good food. Good mood. Always.</p>
-      <small>© <span class="year"></span> Family Feast Restaurant. All rights reserved.</small>
-    </footer>
+.brand-symbol { font-size: 30px; color: var(--green); }
 
-    <div class="drawer" id="drawer">
-      <div class="drawer-shade" id="cartClose"></div>
-      <aside>
-        <div class="drawer-head"><h2>Your basket</h2><button id="drawerClose">×</button></div>
-        <div id="cartItems" class="cart-items"><p>Your basket is waiting for something delicious.</p></div>
-        <div class="total"><span>Total</span><b id="cartTotal">₦0</b></div>
-        <button class="primary-button checkout-button" id="checkout">Continue to checkout →</button>
-        <small>Online payment and delivery will be connected in the next stage.</small>
-      </aside>
-    </div>
-  </div>
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--green);
+}
 
-  <div class="toast" id="toast"></div>
-  <script src="app.js"></script>
-</body>
-</html>
+.brand > span:last-child { display: flex; flex-direction: column; }
+
+.brand b {
+  font: 700 20px "Playfair Display", serif;
+  color: var(--dark-green);
+}
+
+.brand small {
+  font-size: 7px;
+  letter-spacing: .2em;
+  color: #778477;
+  margin-top: 4px;
+}
+
+/* WELCOME ANIMATION DISABLED */
+.motion-intro { display: none !important; }
+
+/* LOGIN PAGE */
+
+.auth-screen {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(390px, .88fr);
+  background: #09090c;
+  color: #fff;
+  overflow: hidden;
+}
+
+.auth-visual {
+  min-height: 100vh;
+  min-height: 100svh;
+  isolation: isolate;
+  padding: 28px 5.5%;
+  background: #17100c;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image:
+    linear-gradient(90deg, rgba(8,7,6,.72), rgba(8,7,6,.34) 60%, rgba(8,7,6,.66)),
+    linear-gradient(0deg, rgba(8,7,6,.78), transparent 42%, rgba(8,7,6,.25)),
+    url("https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1800&q=90");
+  background-size: cover;
+  background-position: center;
+}
+
+.auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #fff;
+  font: 800 17px "DM Sans", sans-serif;
+  position: relative;
+  z-index: 1;
+}
+
+.auth-brand .brand-symbol {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--orange);
+  color: white;
+  font-size: 21px;
+}
+
+.auth-brand > span:last-child { display: flex; gap: 4px; }
+
+.auth-message {
+  position: relative;
+  z-index: 1;
+  margin: auto 0 8vh;
+  max-width: 570px;
+}
+
+.auth-message .eyebrow { color: #f2a16f; font-size: 10px; }
+
+.auth-message h1 {
+  font: 800 clamp(42px, 5vw, 66px)/1.06 "DM Sans", sans-serif;
+  letter-spacing: -2px;
+  margin: 18px 0 12px;
+  color: #fff;
+}
+
+.auth-message h1 em { font-style: normal; color: #fff; }
+
+.message-accent {
+  display: block;
+  width: 55px;
+  height: 4px;
+  border-radius: 5px;
+  background: var(--orange);
+  margin: 0 0 14px;
+}
+
+.auth-message p {
+  color: #eee9e4;
+  font-size: 13px;
+  line-height: 1.8;
+  max-width: 390px;
+  margin: 0;
+}
+
+.auth-benefits {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: clamp(22px, 4vw, 58px);
+  margin-bottom: 24px;
+}
+
+.auth-benefit {
+  display: grid;
+  grid-template-columns: 38px auto;
+  column-gap: 10px;
+  align-items: center;
+  color: #fff;
+}
+
+.auth-benefit .benefit-icon {
+  grid-row: span 2;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #ffffff55;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  color: #f29a65;
+  font-size: 20px;
+}
+
+.auth-benefit b { font-size: 10px; font-weight: 700; }
+
+.auth-benefit small {
+  font-size: 9px;
+  color: #d2cbc5;
+  margin-top: 3px;
+}
+
+.auth-foot {
+  position: relative;
+  z-index: 1;
+  padding: 0;
+  color: #ffffff9c;
+  font-size: 9px;
+}
+
+.auth-panel {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 40px 9%;
+  background: radial-gradient(ellipse at 50% 0%, #1b1a20 0, #0c0c11 60%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-card {
+  max-width: 390px;
+  padding: 34px 30px;
+  width: 100%;
+  border: 1px solid #ffffff12;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #17171e, #101015);
+  box-shadow: 0 24px 80px #0008;
+}
+
+.auth-heading { margin-bottom: 27px; }
+
+.auth-heading .eyebrow { color: #f19a65; font-size: 9px; }
+
+.auth-heading h2 {
+  font: 800 29px/1.15 "DM Sans", sans-serif;
+  letter-spacing: -.8px;
+  margin: 8px 0 6px;
+  color: #fff;
+}
+
+.auth-heading p {
+  font-size: 11px;
+  color: #aaa9b1;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.field { margin-bottom: 17px; }
+
+.field label {
+  display: block;
+  font-size: 10px;
+  color: #e5e2e4;
+  margin-bottom: 7px;
+  font-weight: 600;
+}
+
+.field input {
+  width: 100%;
+  height: 46px;
+  border-radius: 7px;
+  border: 1px solid #393942;
+  background: #202027;
+  color: #fff;
+  padding: 0 13px;
+  font-size: 11px;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.field input::placeholder { color: #85848d; }
+
+.field input:focus {
+  border-color: #ed874d;
+  box-shadow: 0 0 0 3px #ed874d20;
+}
+
+.auth-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 2px 0 19px;
+  font-size: 10px;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #b8b6bf;
+}
+
+.remember input { accent-color: #ed874d; }
+
+.text-button {
+  border: 0;
+  background: none;
+  color: #f39a68;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.auth-submit, .google-button {
+  height: 46px;
+  width: 100%;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.auth-submit {
+  background: linear-gradient(100deg, #f15b18, #ff8a32);
+  box-shadow: 0 8px 22px #ed641f35;
+  color: #fff;
+  border: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  transition: filter .2s, transform .2s;
+}
+
+.auth-submit:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.auth-submit:disabled { opacity: .6; cursor: wait; }
+
+.auth-status {
+  min-height: 15px;
+  font-size: 10px;
+  line-height: 1.5;
+  color: #f3b18d;
+}
+
+.auth-status.error { color: #ff8d8d; }
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 20px 0;
+  color: #888791;
+  font-size: 8px;
+  letter-spacing: .13em;
+}
+
+.auth-divider:before, .auth-divider:after {
+  content: "";
+  height: 1px;
+  background: #34333b;
+  flex: 1;
+}
+
+.google-button {
+  background: #24242c;
+  border: 1px solid #41404a;
+  color: #f5f3f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  transition: background .2s;
+}
+
+.google-button:hover { background: #2c2c35; }
+
+.google-logo { width: 18px; height: 18px; flex: 0 0 18px; }
+
+.auth-switch {
+  text-align: center;
+  font-size: 10px;
+  color: #aaa9b1;
+  margin-top: 22px;
+}
+
+.auth-switch button {
+  border: 0;
+  background: none;
+  color: #f39a68;
+  font-weight: 700;
+}
+
+.auth-terms {
+  text-align: center;
+  font-size: 8px;
+  color: #777680;
+  margin-top: 20px;
+}
+
+.auth-mobile-brand { display: none; }
+
+/* RESTAURANT WEBSITE */
+
+.announcement {
+  height: 31px;
+  background: var(--dark-green);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 9px;
+  letter-spacing: .14em;
+}
+
+.announcement span { color: #f0a16d; }
+
+.header {
+  height: 76px;
+  background: white;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 max(calc((100vw - 1180px)/2), 5%);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.header nav { display: flex; gap: 28px; font-size: 12px; color: #59645a; }
+.header nav a { padding: 28px 0; }
+
+.header nav a:hover, .header nav .active {
+  color: var(--green);
+  border-bottom: 2px solid var(--green);
+}
+
+.header-actions { display: flex; align-items: center; gap: 10px; }
+
+.welcome-user {
+  font-size: 10px;
+  color: var(--muted);
+  max-width: 100px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cart-button, .logout-button {
+  border: 0;
+  border-radius: 4px;
+  padding: 10px 13px;
+  font-size: 11px;
+}
+
+.cart-button { background: var(--green); color: white; }
+
+.cart-button b {
+  background: white;
+  color: var(--green);
+  border-radius: 20px;
+  padding: 2px 6px;
+  margin-left: 5px;
+}
+
+.logout-button { background: #f0f6ef; color: var(--dark-green); }
+.mobile-menu { display: none; border: 0; background: none; color: var(--green); font-size: 22px; }
+
+.hero {
+  max-width: 1180px;
+  margin: auto;
+  padding: 65px 6%;
+  display: grid;
+  grid-template-columns: 1fr 1.02fr;
+  align-items: center;
+  gap: 50px;
+  min-height: 520px;
+}
+
+.hero h1 {
+  font: 700 clamp(42px, 5vw, 66px)/1.08 "Playfair Display", serif;
+  letter-spacing: -1.5px;
+  margin: 20px 0;
+}
+
+.hero h1 em, .section h2 em, .about h2 em { font-style: normal; color: var(--green); }
+
+.hero-copy > p {
+  max-width: 420px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.primary-button {
+  display: inline-flex;
+  gap: 20px;
+  align-items: center;
+  background: var(--green);
+  color: white;
+  border: 0;
+  border-radius: 4px;
+  padding: 15px 19px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 17px;
+}
+
+.primary-button:hover { background: var(--dark-green); }
+
+.promise { display: flex; align-items: center; gap: 12px; margin-top: 38px; }
+
+.promise > span {
+  width: 35px;
+  height: 35px;
+  border: 1px solid #cde4d1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--orange);
+}
+
+.promise div { display: flex; flex-direction: column; gap: 4px; font-size: 11px; }
+.promise small { color: var(--muted); font-size: 10px; }
+
+.hero-image { height: 400px; position: relative; }
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 48% 48% 8px 8px;
+}
+
+.photo-note {
+  position: absolute;
+  bottom: 20px;
+  left: -18px;
+  background: white;
+  padding: 14px 18px;
+  box-shadow: 0 15px 45px #1b43201a;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.benefits {
+  background: white;
+  border-block: 1px solid var(--line);
+  display: flex;
+  justify-content: center;
+  gap: clamp(35px, 9vw, 130px);
+  padding: 22px 5%;
+}
+
+.benefits div {
+  display: grid;
+  grid-template-columns: 25px auto;
+  align-items: center;
+  column-gap: 8px;
+  font-size: 14px;
+  color: var(--green);
+}
+
+.benefits b { font-size: 11px; color: var(--ink); }
+.benefits small { grid-column: 2; color: var(--muted); font-size: 9px; }
+
+.section { max-width: 1180px; margin: auto; padding: 75px 6%; }
+
+.section-heading h2, .about h2 {
+  font: 700 40px "Playfair Display", serif;
+  margin: 12px 0 6px;
+}
+
+.section-heading p, .about > p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.categories { display: flex; gap: 10px; overflow: auto; padding: 22px 0; }
+
+.categories button {
+  white-space: nowrap;
+  border: 1px solid var(--line);
+  background: white;
+  color: #647064;
+  padding: 10px 17px;
+  border-radius: 30px;
+  font-size: 11px;
+}
+
+.categories button.active, .categories button:hover {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+}
+
+.food-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 17px; }
+
+.meal {
+  background: white;
+  border: 1px solid #edf0eb;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: .2s;
+}
+
+.meal:hover { transform: translateY(-4px); box-shadow: 0 18px 50px #1b43201a; }
+
+.food-image { height: 175px; position: relative; }
+.food-image img { width: 100%; height: 100%; object-fit: cover; }
+
+.food-image > span {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: white;
+  color: var(--green);
+  padding: 6px 8px;
+  font-size: 9px;
+}
+
+.food-image > span.orange-tag { color: #b95c2f; }
+
+.food-image button {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  border: 0;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  background: var(--green);
+  color: white;
+  font-size: 23px;
+}
+
+.meal-info { padding: 13px; display: flex; justify-content: space-between; gap: 8px; }
+.meal-info h3 { font-size: 11px; margin: 0 0 6px; }
+.meal-info p { font-size: 9px; color: var(--muted); margin: 0; line-height: 1.5; }
+.meal-info > b { font-size: 11px; color: var(--dark-green); white-space: nowrap; }
+
+.menu-note { font-size: 10px; color: #929a91; margin-top: 17px; }
+
+.offer {
+  max-width: 1060px;
+  min-height: 300px;
+  margin: 0 auto 60px;
+  background: var(--dark-green);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+}
+
+.offer > img { width: 100%; height: 100%; min-height: 300px; object-fit: cover; }
+.offer > div { padding: 42px 9%; color: white; }
+.offer .eyebrow { color: #c7e3cc; }
+
+.offer h2 { font: 700 37px/1.17 "Playfair Display", serif; margin: 14px 0; }
+.offer h2 em { color: #f1a16e; }
+.offer p { font-size: 11px; line-height: 1.8; color: #d5e6d8; }
+
+.offer a {
+  display: inline-block;
+  background: white;
+  color: var(--dark-green);
+  padding: 12px 16px;
+  margin-top: 10px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.about {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 45px;
+  padding-top: 10px;
+  padding-bottom: 75px;
+}
+
+.about > p { max-width: 440px; font-size: 13px; }
+
+footer {
+  background: #f0f6ef;
+  text-align: center;
+  padding: 32px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 9px;
+}
+
+footer p { font-size: 11px; color: #637264; margin: 4px; }
+footer > small { font-size: 9px; color: #859085; }
+
+/* BASKET */
+
+.drawer { position: fixed; inset: 0; z-index: 20; visibility: hidden; }
+.drawer.open { visibility: visible; }
+
+.drawer-shade {
+  position: absolute;
+  inset: 0;
+  background: #101b1280;
+  opacity: 0;
+  transition: .2s;
+}
+
+.drawer.open .drawer-shade { opacity: 1; }
+
+.drawer aside {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: min(400px, 92vw);
+  background: white;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: .25s;
+}
+
+.drawer.open aside { transform: none; }
+
+.drawer-head, .total { display: flex; justify-content: space-between; align-items: center; }
+
+.drawer-head { border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+.drawer-head h2 { font: 700 24px "Playfair Display", serif; margin: 0; }
+.drawer-head button { border: 0; background: none; font-size: 26px; }
+
+.cart-items { flex: 1; overflow: auto; padding: 15px 0; }
+
+.cart-items > p {
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 50px;
+}
+
+.cart-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+
+.cart-line small { display: block; color: var(--muted); margin-top: 4px; }
+.qty { display: flex; align-items: center; gap: 9px; }
+
+.qty button {
+  width: 25px;
+  height: 25px;
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 50%;
+}
+
+.total { padding: 18px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.total b { color: var(--dark-green); }
+.checkout-button { width: 100%; justify-content: center; margin-top: 0; }
+
+.drawer aside > small {
+  text-align: center;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.6;
+  margin-top: 13px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translate(-50%, 20px);
+  background: #173d25;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 6px;
+  font-size: 11px;
+  z-index: 50;
+  opacity: 0;
+  pointer-events: none;
+  transition: .25s;
+}
+
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* TABLET */
+
+@media (max-width: 850px) {
+  .auth-screen { grid-template-columns: minmax(0, 1fr) minmax(340px, .9fr); }
+  .auth-visual { padding: 25px 5%; }
+  .auth-panel { padding: 28px 5%; }
+  .auth-card { padding: 28px 24px; }
+  .auth-benefits { gap: 16px; }
+  .header { height: 68px; padding: 0 4%; }
+  .header nav { display: none; }
+  .mobile-menu { display: block; }
+
+  .hero { padding: 45px 6%; grid-template-columns: 1fr; gap: 28px; }
+  .hero-image { height: 290px; margin: 0 8%; }
+  .benefits { gap: 15px; justify-content: space-around; padding: 17px 3%; }
+
+  .benefits div { display: flex; flex-direction: column; text-align: center; gap: 5px; }
+  .benefits small { font-size: 8px; }
+  .section { padding: 58px 5%; }
+  .food-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .food-image { height: 150px; }
+  .offer { margin: 0 5% 50px; grid-template-columns: 1fr; }
+  .offer > img { height: 205px; min-height: 0; }
+  .offer > div { padding: 30px 8%; }
+  .about { display: block; }
+  .about > p { margin-top: 20px; }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .auth-screen {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    background: #0b0b10;
+  }
+
+  .auth-visual {
+    min-height: 42svh;
+    padding: 22px 7% 24px;
+    justify-content: space-between;
+  }
+
+  .auth-backdrop {
+    background-image:
+      linear-gradient(90deg, rgba(8,7,6,.7), rgba(8,7,6,.35)),
+      linear-gradient(0deg, rgba(8,7,6,.8), transparent 75%),
+      url("https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1100&q=85");
+    background-position: center 54%;
+  }
+
+  .auth-message { margin: 45px 0 20px; }
+  .auth-message h1 { font-size: 39px; letter-spacing: -1.2px; margin: 9px 0; }
+  .auth-message p { font-size: 11px; max-width: 310px; }
+  .auth-benefits { gap: 13px; margin: 4px 0 0; }
+  .auth-benefit { grid-template-columns: 29px auto; column-gap: 6px; }
+
+  .auth-benefit .benefit-icon {
+    width: 29px;
+    height: 29px;
+    border-radius: 8px;
+    font-size: 15px;
+  }
+
+  .auth-benefit b { font-size: 8px; }
+  .auth-benefit small { font-size: 7px; }
+  .auth-foot { display: none; }
+
+  .auth-panel {
+    min-height: 0;
+    flex: 1;
+    padding: 25px 6% 32px;
+    background: #0b0b10;
+    align-items: flex-start;
+  }
+
+  .auth-card { max-width: 460px; padding: 25px 21px; border-radius: 12px; }
+  .auth-heading { margin-bottom: 20px; }
+  .auth-heading h2 { font-size: 26px; }
+  .auth-heading p { font-size: 10px; }
+  .field { margin-bottom: 13px; }
+  .field input { height: 44px; }
+  .auth-mobile-brand { display: none; }
+  .auth-options { margin-bottom: 15px; }
+  .auth-submit { height: 44px; }
+  .auth-divider { margin: 16px 0; }
+  .google-button { height: 43px; }
+  .auth-switch { margin-top: 17px; }
+  .auth-terms { margin-top: 15px; }
+
+  .announcement { font-size: 8px; }
+  .brand b { font-size: 17px; }
+  .brand-symbol { font-size: 26px; }
+  .header { padding: 0 4%; gap: 5px; }
+  .header-actions { gap: 6px; }
+  .welcome-user { display: none; }
+  .cart-button, .logout-button { padding: 9px; font-size: 10px; }
+
+  .header nav.mobile-open {
+    display: flex;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    background: #fff;
+    padding: 18px 22px;
+    flex-direction: column;
+    gap: 14px;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 12px 22px #1234;
+  }
+
+  .header nav.mobile-open a { padding: 5px 0; }
+  .hero { padding-top: 34px; }
+  .hero h1 { font-size: 43px; }
+  .hero-image { height: 255px; }
+  .benefits { gap: 8px; }
+  .section-heading h2, .about h2 { font-size: 34px; }
+  .food-image { height: 130px; }
+  .meal-info { flex-direction: column; }
+  .meal-info h3 { font-size: 11px; }
+  .meal-info p { font-size: 8px; }
+  .meal-info > b { font-size: 10px; }
+  .offer h2 { font-size: 33px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
