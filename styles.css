@@ -1,108 +1,213 @@
-/* FAMILY FEAST — SLOW ROTATING FOOD GALLERY */
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#16883b">
+  <meta name="description" content="Family Feast — delicious freshly prepared meals, made with love.">
+  <title>Family Feast | Good food, good moments</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <section id="motionIntro" class="motion-intro" aria-label="Family Feast animation">
+    <div class="intro-glow"></div>
+    <div class="intro-kicker">FRESH FOOD • HAPPY MOMENTS</div>
+    <div class="delivery-scene" aria-hidden="true">
+      <div class="road-line"></div>
+      <svg class="delivery-bike" viewBox="0 0 460 250" role="img" aria-label="Delivery rider">
+        <ellipse cx="235" cy="218" rx="175" ry="12" fill="#123b22" opacity=".13"/>
+        <g class="bike-wheels" fill="#203528" stroke="#fff" stroke-width="7">
+          <circle cx="105" cy="190" r="34"/><circle cx="335" cy="190" r="34"/>
+        </g>
+        <g fill="none" stroke="#e47d4a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M105 190 L155 135 L225 190 L335 190 L278 122 L225 190"/>
+          <path d="M278 122 L310 122 L327 145"/>
+        </g>
+        <path d="M160 128 Q190 102 229 116 L269 145 L245 171 L190 158 Z" fill="#16883b" stroke="#08652b" stroke-width="5"/>
+        <path d="M255 141 L315 141 L328 160 L270 163 Z" fill="#f4a064"/>
+        <rect x="270" y="83" width="82" height="57" rx="10" fill="#e47d4a" stroke="#fff" stroke-width="5"/>
+        <path d="M281 97h60v27h-60z" fill="#fff4e9"/>
+        <text x="311" y="115" text-anchor="middle" font-size="12" font-weight="800" fill="#08652b">FEAST</text>
+        <g class="rider">
+          <path d="M183 110 Q175 79 190 57 L229 61 Q250 84 242 115 L220 135 L191 126Z" fill="#16883b" stroke="#08652b" stroke-width="5"/>
+          <circle cx="211" cy="43" r="25" fill="#9a5b39"/>
+          <path d="M185 40 Q187 9 220 14 Q244 19 238 43 L229 37 L194 38Z" fill="#f2a35f" stroke="#08652b" stroke-width="4"/>
+          <path d="M201 48h8m12 0h5" stroke="#263b2c" stroke-width="4" stroke-linecap="round"/>
+          <path d="M190 78 L160 112 L144 130 M235 82 L264 111 L282 112" fill="none" stroke="#9a5b39" stroke-width="12" stroke-linecap="round"/>
+          <path d="M198 123 L177 155 L155 160 M224 125 L245 157 L265 158" fill="none" stroke="#263b2c" stroke-width="13" stroke-linecap="round"/>
+        </g>
+        <path d="M137 137l-15-12m15 12l-18 3" stroke="#e47d4a" stroke-width="5" stroke-linecap="round"/>
+        <path d="M85 95l-20-10m18 27l-25 2" stroke="#16883b" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <div class="motion-spark spark-one">✦</div><div class="motion-spark spark-two">✳</div><div class="motion-spark spark-three">✦</div>
+    </div>
+    <div class="brand-reveal"><span>FAMILY</span><b>FEAST</b></div>
+    <p id="motionMessage">Good food is on the way.</p>
+  </section>
 
-.auth-visual {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-visual">
+      <div class="auth-backdrop"></div>
+      <a class="auth-brand" href="#" aria-label="Family Feast home">
+        <span class="brand-symbol">✳</span><span>FAMILY<span class="orange-text">FEAST</span></span>
+      </a>
+      <div class="auth-message">
+        <span class="eyebrow">FRESHLY MADE. MADE FOR YOU.</span>
+        <h1>Great food,<br>delivered <em>fast.</em></h1>
+        <span class="message-accent"></span>
+        <p>Your favourite meals, hot and fresh, delivered to your doorstep.</p>
+      </div>
+      <div class="auth-benefits">
+        <div class="auth-benefit"><span class="benefit-icon">⌁</span><b>Fast Delivery</b><small>On time, every time</small></div>
+        <div class="auth-benefit"><span class="benefit-icon">◇</span><b>Secure Payments</b><small>Safe and protected</small></div>
+        <div class="auth-benefit"><span class="benefit-icon">✧</span><b>Best Quality</b><small>Handpicked for you</small></div>
+      </div>
+      <div class="auth-foot">© <span class="year"></span> Family Feast Restaurant</div>
+    </div>
 
-.food-orbit {
-  position: absolute;
-  z-index: -1;
-  top: 12%;
-  right: 5%;
-  width: 330px;
-  height: 330px;
-  border: 1px solid rgba(255,255,255,.25);
-  border-radius: 50%;
-  animation: foodSlowSpin 35s linear infinite;
-  pointer-events: none;
-}
+    <div class="auth-panel">
+      <div class="auth-mobile-brand"><span class="brand-symbol">✳</span> FAMILY<span class="orange-text">FEAST</span></div>
+      <div class="auth-card">
+        <div class="auth-heading">
+          <span class="eyebrow" id="authEyebrow">WELCOME BACK</span>
+          <h2 id="authTitle">Welcome back!</h2>
+          <p id="authDescription">Sign in to your Family Feast account.</p>
+        </div>
+        <form id="authForm">
+          <div class="field" id="nameField" hidden>
+            <label for="fullName">Your name</label>
+            <input id="fullName" type="text" placeholder="Enter your full name" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="Enter your email address" autocomplete="email" required>
+          </div>
+          <div class="field" id="passwordField">
+            <label for="password">Password</label>
+            <input id="password" type="password" placeholder="Enter your password" autocomplete="current-password" minlength="6" required>
+          </div>
+          <div class="auth-options" id="authOptions">
+            <label class="remember"><input type="checkbox" id="rememberMe" checked> Remember me</label>
+            <button type="button" class="text-button" id="forgotPassword">Forgot password?</button>
+          </div>
+          <button class="auth-submit" id="authSubmit" type="submit">Sign in <span>→</span></button>
+          <p class="auth-status" id="authStatus" role="status"></p>
+        </form>
+        <div class="auth-divider" id="socialDivider"><span>OR CONTINUE WITH</span></div>
+        <button type="button" class="google-button" id="googleSignIn">
+          <svg class="google-logo" viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.7c3.9-3.6 6-8.8 6-15Z"/>
+            <path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.8l-6.7-5.1c-1.8 1.2-4.1 2-6.8 2-5.2 0-9.6-3.5-11.2-8.2H5.9v5.3A20 20 0 0 0 24 44Z"/>
+            <path fill="#FBBC05" d="M12.8 27.9a12 12 0 0 1 0-7.8v-5.3H5.9a20 20 0 0 0 0 18.4l6.9-5.3Z"/>
+            <path fill="#EA4335" d="M24 11.9c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 5.9 29.5 4 24 4A20 20 0 0 0 5.9 14.8l6.9 5.3c1.6-4.7 6-8.2 11.2-8.2Z"/>
+          </svg>
+          Continue with Google
+        </button>
+        <p class="auth-switch" id="authSwitchText">Don't have an account? <button type="button" id="switchAuth">Register here</button></p>
+        <p class="auth-terms">By continuing, you agree to use Family Feast responsibly.</p>
+      </div>
+    </div>
+  </section>
 
-.orbit-food {
-  position: absolute;
-  width: 118px;
-  height: 118px;
-  padding: 5px;
-  border-radius: 50%;
-  background: rgba(255,255,255,.9);
-  box-shadow: 0 12px 35px rgba(0,0,0,.35);
-  overflow: hidden;
-}
+  <div id="appScreen" hidden>
+    <div class="announcement">FRESHLY PREPARED, JUST FOR YOU <span>•</span> ORDER ONLINE</div>
+    <header class="header">
+      <a class="brand" href="#home"><span class="brand-symbol">✳</span><span><b>FAMILY<span>FEAST</span></b><small>FRESH STARTS HERE</small></span></a>
+      <nav id="mainNav"><a class="active" href="#home">Home</a><a href="#menu">Our menu</a><a href="#offers">Special offers</a><a href="#about">About us</a></nav>
+      <div class="header-actions">
+        <span class="welcome-user" id="welcomeUser">Welcome</span>
+        <button class="cart-button" id="cartOpen">Basket <b id="cartCount">0</b></button>
+        <button class="logout-button" id="logoutButton">Log out</button>
+        <button class="mobile-menu" id="menuToggle" aria-label="Open menu">☰</button>
+      </div>
+    </header>
 
-.orbit-food img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;
-  border-radius: 50%;
-}
+    <main id="home">
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">● GOOD FOOD. GOOD MOOD.</span>
+          <h1>Good food brings<br><em>everyone</em> together.</h1>
+          <p>Freshly prepared favourites, made with care and served with a generous helping of love.</p>
+          <a class="primary-button" href="#menu">Explore our menu <b>→</b></a>
+          <div class="promise"><span>✦</span><div><b>Made fresh, every day</b><small>Quality ingredients. Real flavour.</small></div></div>
+        </div>
+        <div class="hero-image">
+          <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1300&q=85" alt="Freshly prepared meal">
+          <div class="photo-note">✦ &nbsp; Freshness you can taste</div>
+        </div>
+      </section>
 
-.food-one {
-  top: -20px;
-  left: 105px;
-}
+      <section class="benefits">
+        <div><span>✳</span><b>Freshly made</b><small>Prepared with care</small></div>
+        <div><span>⌁</span><b>Easy ordering</b><small>Your favourites, a few taps away</small></div>
+        <div><span>♡</span><b>Made for sharing</b><small>Good food, great moments</small></div>
+      </section>
 
-.food-two {
-  right: -20px;
-  top: 105px;
-}
+      <section class="section" id="menu">
+        <div class="section-heading">
+          <div><span class="eyebrow">A LITTLE SOMETHING FOR EVERYONE</span><h2>Explore our menu</h2><p>Find something delicious for every craving.</p></div>
+        </div>
+        <div class="categories">
+          <button class="active" data-category="All">All meals</button>
+          <button data-category="Rice">Rice dishes</button>
+          <button data-category="Chicken">Chicken</button>
+          <button data-category="Sides">Sides</button>
+        </div>
+        <div class="food-grid">
+          <article class="meal" data-category="Rice">
+            <div class="food-image"><img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=700&q=85" alt="Jollof rice"><span>Customer favourite</span><button data-name="Jollof rice & chicken" data-price="6500">+</button></div>
+            <div class="meal-info"><div><h3>Jollof rice & chicken</h3><p>Smoky rice with tender chicken</p></div><b>₦6,500</b></div>
+          </article>
+          <article class="meal" data-category="Chicken">
+            <div class="food-image"><img src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=700&q=85" alt="Grilled chicken"><button data-name="Grilled chicken" data-price="7500">+</button></div>
+            <div class="meal-info"><div><h3>Grilled chicken</h3><p>Seasoned and full of flavour</p></div><b>₦7,500</b></div>
+          </article>
+          <article class="meal" data-category="Rice">
+            <div class="food-image"><img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=700&q=85" alt="Vegetable fried rice"><span class="orange-tag">Fresh pick</span><button data-name="Vegetable fried rice" data-price="5500">+</button></div>
+            <div class="meal-info"><div><h3>Vegetable fried rice</h3><p>Rice tossed with fresh vegetables</p></div><b>₦5,500</b></div>
+          </article>
+          <article class="meal" data-category="Sides">
+            <div class="food-image"><img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=85" alt="French fries"><button data-name="Crispy golden fries" data-price="2500">+</button></div>
+            <div class="meal-info"><div><h3>Crispy golden fries</h3><p>Golden, crunchy and freshly made</p></div><b>₦2,500</b></div>
+          </article>
+        </div>
+        <p class="menu-note">These are sample menu items and prices. Replace them with the restaurant's confirmed menu before taking orders.</p>
+      </section>
 
-.food-three {
-  bottom: -20px;
-  left: 105px;
-}
+      <section class="offer" id="offers">
+        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1000&q=85" alt="Fresh colourful food">
+        <div><span class="eyebrow">MADE WITH LOVE AT FAMILY FEAST</span><h2>Make room for<br><em>something delicious.</em></h2><p>From everyday favourites to special treats, there's always a reason to gather around good food.</p><a href="#menu">Find your favourite →</a></div>
+      </section>
 
-.food-four {
-  left: -20px;
-  top: 105px;
-}
+      <section class="about section" id="about">
+        <div><span class="eyebrow">WELCOME TO OUR TABLE</span><h2>More than a meal.<br><em>It's a family feeling.</em></h2></div>
+        <p>At Family Feast, we believe good food makes everyday moments special. We're here to serve satisfying meals, warm hospitality and a simple way to enjoy your favourites.</p>
+      </section>
+    </main>
 
-@keyframes foodSlowSpin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
+    <footer>
+      <div class="brand"><span class="brand-symbol">✳</span><span><b>FAMILY<span>FEAST</span></b><small>FRESH STARTS HERE</small></span></div>
+      <p>Good food. Good mood. Always.</p>
+      <small>© <span class="year"></span> Family Feast Restaurant. All rights reserved.</small>
+    </footer>
 
-@media(max-width:850px) {
-  .food-orbit {
-    width: 230px;
-    height: 230px;
-    top: 12%;
-    right: 3%;
-  }
+    <div class="drawer" id="drawer">
+      <div class="drawer-shade" id="cartClose"></div>
+      <aside>
+        <div class="drawer-head"><h2>Your basket</h2><button id="drawerClose">×</button></div>
+        <div id="cartItems" class="cart-items"><p>Your basket is waiting for something delicious.</p></div>
+        <div class="total"><span>Total</span><b id="cartTotal">₦0</b></div>
+        <button class="primary-button checkout-button" id="checkout">Continue to checkout →</button>
+        <small>Online payment and delivery will be connected in the next stage.</small>
+      </aside>
+    </div>
+  </div>
 
-  .orbit-food {
-    width: 85px;
-    height: 85px;
-  }
-
-  .food-one {
-    top: -15px;
-    left: 72px;
-  }
-
-  .food-two {
-    right: -15px;
-    top: 72px;
-  }
-
-  .food-three {
-    bottom: -15px;
-    left: 72px;
-  }
-
-  .food-four {
-    left: -15px;
-    top: 72px;
-  }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  .food-orbit {
-    animation: none;
-  }
-}
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
