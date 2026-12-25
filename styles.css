@@ -1820,3 +1820,12 @@ img {
     background-position: center;
     background-repeat: no-repeat;
 }
+@media (max-width: 600px) {
+    .auth-backdrop {
+        background-position: 65% center;
+    }
+
+    .family-feast-brand {
+        width: 135px;
+    }
+}
