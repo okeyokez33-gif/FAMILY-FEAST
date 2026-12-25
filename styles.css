@@ -1807,3 +1807,16 @@ img {
     width: 155px;
   }
 }
+/* FAMILY FEAST — REAL CHEF BACKGROUND */
+.auth-backdrop {
+    background-image:
+        linear-gradient(
+            rgba(5, 20, 12, 0.48),
+            rgba(5, 20, 12, 0.58)
+        ),
+        url("https://images.pexels.com/photos/13422410/pexels-photo-13422410.jpeg?auto=compress&dpr=1&h=750&w=1260");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
