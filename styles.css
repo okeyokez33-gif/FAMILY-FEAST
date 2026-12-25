@@ -1785,3 +1785,25 @@ img {
   }
 
 }
+/* CODED FAMILY FEAST LOGO DISPLAY */
+
+.family-feast-brand {
+  position: relative;
+  z-index: 5;
+  width: 210px;
+  margin: 0 auto;
+}
+
+.family-feast-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 8px 15px rgba(0,0,0,.25));
+}
+
+@media(max-width:600px) {
+  .family-feast-brand {
+    width: 155px;
+  }
+}
