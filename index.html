@@ -18,7 +18,163 @@
 </head>
 
 <body>
+<!-- FAMILY FEAST LOGO — PURE SVG CODE -->
+<svg xmlns="http://www.w3.org/2000/svg"
+     style="position:absolute;width:0;height:0;overflow:hidden"
+     aria-hidden="true">
 
+  <defs>
+    <linearGradient id="ffGreen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#42e51b"/>
+      <stop offset="45%" stop-color="#087b20"/>
+      <stop offset="100%" stop-color="#003c16"/>
+    </linearGradient>
+
+    <linearGradient id="ffOrange" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#ffdf21"/>
+      <stop offset="45%" stop-color="#ff8700"/>
+      <stop offset="100%" stop-color="#ed3d00"/>
+    </linearGradient>
+
+    <linearGradient id="ffWhite" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#d9e8d9"/>
+    </linearGradient>
+  </defs>
+
+  <symbol id="familyFeastLogo" viewBox="0 0 700 650">
+
+    <!-- OUTER EMBLEM -->
+    <path d="M350 18
+      C290 -10 235 20 220 65
+      C160 40 110 90 125 145
+      L65 205 L95 390
+      L65 480 L115 555
+      L350 625 L585 555 L635 480
+      L605 390 L635 205 L575 145
+      C590 90 540 40 480 65
+      C465 20 410 -10 350 18Z"
+      fill="#003c16" stroke="#ff7900" stroke-width="9"/>
+
+    <!-- CHEF HAT -->
+    <path d="M255 135
+      C210 120 200 65 240 45
+      C260 8 320 12 350 45
+      C385 5 445 15 460 55
+      C505 80 485 135 445 145
+      L445 180 L255 180Z"
+      fill="url(#ffWhite)" stroke="#12c92c" stroke-width="12"/>
+
+    <path d="M265 130 C230 125 235 80 265 75
+      M350 110 C365 65 420 55 450 95"
+      fill="none" stroke="#003c16" stroke-width="12"
+      stroke-linecap="round"/>
+
+    <!-- LEFT LEAF -->
+    <path d="M235 260
+      C145 210 110 155 110 125
+      C180 140 230 185 260 240Z"
+      fill="url(#ffGreen)" stroke="#20d52c" stroke-width="6"/>
+
+    <path d="M130 145 Q185 200 235 245"
+      fill="none" stroke="#b5ff80" stroke-width="5"/>
+
+    <!-- RIGHT LEAF -->
+    <path d="M465 260
+      C555 210 590 155 590 125
+      C520 140 470 185 440 240Z"
+      fill="url(#ffGreen)" stroke="#20d52c" stroke-width="6"/>
+
+    <path d="M570 145 Q515 200 465 245"
+      fill="none" stroke="#b5ff80" stroke-width="5"/>
+
+    <!-- FORK -->
+    <path d="M150 175 L235 295"
+      stroke="#f6fff6" stroke-width="15"
+      stroke-linecap="round"/>
+
+    <path d="M130 120 L165 160 M150 105 L185 145
+      M170 95 L200 135 M190 100 L215 140"
+      stroke="#f6fff6" stroke-width="11"
+      stroke-linecap="round"/>
+
+    <!-- SPOON -->
+    <path d="M550 175 L465 295"
+      stroke="#f6fff6" stroke-width="15"
+      stroke-linecap="round"/>
+
+    <ellipse cx="570" cy="115" rx="25" ry="43"
+      transform="rotate(35 570 115)"
+      fill="#f6fff6" stroke="#003c16" stroke-width="6"/>
+
+    <!-- SERVING DISH -->
+    <path d="M220 260
+      Q350 100 480 260
+      L480 295 L220 295Z"
+      fill="url(#ffOrange)" stroke="#ff9a00" stroke-width="8"/>
+
+    <path d="M220 285 Q350 320 480 285
+      L510 315 Q350 360 190 315Z"
+      fill="url(#ffOrange)" stroke="#ffffff" stroke-width="6"/>
+
+    <path d="M270 240 Q350 150 430 240"
+      fill="none" stroke="#fff1b3" stroke-width="9"
+      stroke-linecap="round"/>
+
+    <!-- FAMILY BACKGROUND -->
+    <path d="M85 330 Q350 275 615 330
+      L605 475 Q350 515 95 475Z"
+      fill="url(#ffGreen)" stroke="#ff7800" stroke-width="10"/>
+
+    <!-- FAMILY TEXT -->
+    <text x="350" y="415"
+      text-anchor="middle"
+      font-family="Georgia,serif"
+      font-size="91"
+      font-weight="900"
+      fill="url(#ffWhite)"
+      stroke="#003c16"
+      stroke-width="8"
+      paint-order="stroke">
+      FAMILY
+    </text>
+
+    <!-- FEAST TEXT -->
+    <text x="350" y="510"
+      text-anchor="middle"
+      font-family="Georgia,serif"
+      font-size="105"
+      font-weight="900"
+      letter-spacing="1"
+      fill="url(#ffOrange)"
+      stroke="#ffffff"
+      stroke-width="5"
+      paint-order="stroke">
+      FEAST
+    </text>
+
+    <!-- RESTAURANT RIBBON -->
+    <path d="M105 520
+      Q350 575 595 520
+      L565 590 Q350 640 135 590Z"
+      fill="url(#ffOrange)" stroke="#ffffff" stroke-width="6"/>
+
+    <text x="350" y="575"
+      text-anchor="middle"
+      font-family="Arial,sans-serif"
+      font-size="29"
+      font-weight="900"
+      letter-spacing="8"
+      fill="#ffffff">
+      RESTAURANT
+    </text>
+
+    <!-- DECORATIVE BASE -->
+    <path d="M235 610 Q350 640 465 610"
+      fill="none" stroke="#28d72c" stroke-width="8"/>
+
+  </symbol>
+</svg>
   <!-- WELCOME ANIMATION CONTAINER -->
   <!-- Kept for compatibility with the existing app.js -->
   <div id="motionIntro" class="motion-intro finished" aria-hidden="true">
