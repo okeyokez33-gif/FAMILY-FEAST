@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account | Family Feast</title>
+  <meta name="theme-color" content="#123d2b">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.105.0"></script>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: #f7f8f3;
+      color: #183b2b;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 20px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: white;
+      border-bottom: 1px solid #e9eee8;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 21px;
+      font-weight: 900;
+      color: #17472f;
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 45px;
+      height: 45px;
+      object-fit: contain;
+    }
+
+    .back {
+      color: #17472f;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    main {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 40px 18px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 460px;
+      padding: 38px;
+      background: white;
+      border-radius: 22px;
+      box-shadow: 0 15px 50px rgba(20,55,35,.08);
+    }
+
+    .eyebrow {
+      color: #e17a24;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 31px;
+      margin-bottom: 10px;
+    }
+
+    .intro {
+      color: #718075;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin: 16px 0 8px;
+    }
+
+    input {
+      width: 100%;
+      padding: 15px;
+      border: 1px solid #dce5dc;
+      border-radius: 10px;
+      outline: none;
+      font-size: 15px;
+      background: #fbfcfa;
+    }
+
+    input:focus {
+      border-color: #28794d;
+      box-shadow: 0 0 0 3px rgba(40,121,77,.10);
+    }
+
+    .submit {
+      width: 100%;
+      padding: 16px;
+      margin-top: 25px;
+      border: 0;
+      border-radius: 10px;
+      background: #17472f;
+      color: white;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .submit:hover { background: #22633f; }
+    .submit:disabled { opacity: .65; cursor: wait; }
+
+    .message {
+      display: none;
+      margin-top: 18px;
+      padding: 13px;
+      border-radius: 9px;
+      font-size: 13px;
+      line-height: 1.5;
+      background: #edf7ee;
+      color: #21623a;
+    }
+
+    .message.error {
+      background: #fff0ed;
+      color: #b33b2d;
+    }
+
+    .signin {
+      text-align: center;
+      margin-top: 24px;
+      color: #718075;
+      font-size: 14px;
+    }
+
+    .signin a {
+      color: #e17a24;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 22px;
+      color: #879187;
+      font-size: 12px;
+    }
+
+    @media(max-width:480px) {
+      .card { padding: 27px 22px; }
+      h1 { font-size: 27px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <a class="brand" href="index.html">
+    <img src="family-feast-logo.png" alt="Family Feast logo"
+      onerror="this.style.display='none'">
+    FAMILY FEAST
+  </a>
+  <a class="back" href="menu.html">Back to menu</a>
+</header>
+
+<main>
+  <section class="card">
+    <div class="eyebrow">JOIN OUR TABLE</div>
+    <h1>Create your account</h1>
+    <p class="intro">
+      Join Family Feast and make ordering your favourite meals easier.
+    </p>
+
+    <form id="registerForm">
+      <label for="fullName">Full name</label>
+      <input id="fullName" type="text"
+        placeholder="Enter your full name"
+        autocomplete="name" required>
+
+      <label for="email">Email address</label>
+      <input id="email" type="email"
+        placeholder="you@example.com"
+        autocomplete="email" required>
+
+      <label for="password">Create password</label>
+      <input id="password" type="password"
+        placeholder="At least 8 characters"
+        minlength="8" autocomplete="new-password" required>
+
+      <label for="confirmPassword">Confirm password</label>
+      <input id="confirmPassword" type="password"
+        placeholder="Enter your password again"
+        minlength="8" autocomplete="new-password" required>
+
+      <button class="submit" id="submitButton" type="submit">
+        Create account →
+      </button>
+    </form>
+
+    <div class="message" id="message" role="status" aria-live="polite"></div>
+
+    <div class="signin">
+      Already have an account?
+      <a href="signin.html">Sign in</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © <span id="year"></span> Family Feast. Good food, shared with love.
+</footer>
+
+<script>
+(() => {
+  const SUPABASE_URL = "https://bwgtquozqfdghqaoittn.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_k9FmOmLoywAJRAF3GDqJmA_eNEmlfDx";
+
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  const form = document.getElementById("registerForm");
+  const button = document.getElementById("submitButton");
+  const message = document.getElementById("message");
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  function showMessage(text, error = false) {
+    message.textContent = text;
+    message.className = "message" + (error ? " error" : "");
+    message.style.display = "block";
+  }
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    message.style.display = "none";
+
+    const fullName = document.getElementById("fullName").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    if (password.length < 8) {
+      showMessage("Your password must contain at least 8 characters.", true);
+      return;
+    }
+
+    if (password !== confirmPassword) {
+      showMessage("Your passwords do not match. Please try again.", true);
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Creating account…";
+
+    try {
+      const { data, error } = await db.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { full_name: fullName },
+          emailRedirectTo: window.location.origin + "/signin.html"
+        }
+      });
+
+      if (error) throw error;
+
+      if (data.session) {
+        showMessage("Your account has been created successfully. Welcome to Family Feast!");
+
+        setTimeout(() => {
+          window.location.href = "menu.html";
+        }, 1500);
+      } else {
+        showMessage(
+          "Your account has been created! Please check your email and confirm your address before signing in."
+        );
+        button.textContent = "Account created";
+      }
+
+    } catch (error) {
+      showMessage(error.message || "We could not create your account. Please try again.", true);
+      button.disabled = false;
+      button.textContent = "Create account →";
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
