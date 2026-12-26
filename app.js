@@ -1,4 +1,4 @@
-/* FAMILY FEAST — Food-to-logo animation and website application */
+/* FAMILY FEAST — Complete Website Application */
 (() => {
   "use strict";
 
@@ -6,6 +6,7 @@
   const SUPABASE_ANON_KEY = "sb_publishable_k9FmOmLoywAJRAF3GDqJmA_eNEmlfDx";
 
   const { createClient } = window.supabase || {};
+
   if (!createClient) {
     console.error("Supabase library did not load.");
     return;
@@ -24,6 +25,7 @@
   let authMode = "login";
   let basket = [];
   let toastTimer;
+  let activeCategory = "All";
 
   document.querySelectorAll(".year").forEach(el => {
     el.textContent = new Date().getFullYear();
@@ -138,7 +140,6 @@
     }, 3300);
   }
 
-  // Play the opening food animation before displaying sign-in.
   window.setTimeout(hideIntro, 5600);
 
   function showApp(user, withWelcome = false) {
@@ -403,23 +404,51 @@
     showToast("Online checkout will be connected in the next stage.");
   });
 
-  /* MENU FILTERS */
+  /* MENU FILTERS AND LIVE FOOD SEARCH */
 
-  document.querySelectorAll(".categories button").forEach(button => {
+  const foodSearch = $("foodSearch");
+  const mealCards = document.querySelectorAll(".meal");
+  const categoryButtons = document.querySelectorAll(".categories button");
+
+  function filterMeals() {
+    const searchTerm = foodSearch
+      ? foodSearch.value.trim().toLowerCase()
+      : "";
+
+    mealCards.forEach(card => {
+      const category = card.dataset.category || "";
+      const name = card.querySelector("h3")?.textContent || "";
+      const description = card.querySelector("p")?.textContent || "";
+
+      const matchesCategory =
+        activeCategory === "All" ||
+        category === activeCategory;
+
+      const matchesSearch =
+        name.toLowerCase().includes(searchTerm) ||
+        description.toLowerCase().includes(searchTerm) ||
+        category.toLowerCase().includes(searchTerm);
+
+      card.hidden = !(matchesCategory && matchesSearch);
+    });
+  }
+
+  categoryButtons.forEach(button => {
     button.addEventListener("click", () => {
-      document.querySelectorAll(".categories button").forEach(item => {
+      categoryButtons.forEach(item => {
         item.classList.remove("active");
       });
 
       button.classList.add("active");
+      activeCategory = button.dataset.category;
 
-      document.querySelectorAll(".meal").forEach(card => {
-        card.hidden =
-          button.dataset.category !== "All" &&
-          card.dataset.category !== button.dataset.category;
-      });
+      filterMeals();
     });
   });
+
+  if (foodSearch) {
+    foodSearch.addEventListener("input", filterMeals);
+  }
 
   /* MOBILE NAVIGATION */
 
