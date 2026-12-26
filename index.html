@@ -3,488 +3,127 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#ffffff">
-
+  <meta name="theme-color" content="#174b32">
   <title>Family Feast | Good Food, Good Moments</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="styles.css">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.105.0"></script>
 </head>
-
-<body>
-
-<!-- FAMILY FEAST LOGO -->
-<svg xmlns="http://www.w3.org/2000/svg"
-     style="position:absolute;width:0;height:0;overflow:hidden"
-     aria-hidden="true">
-  <defs>
-    <linearGradient id="ffGreen" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#42e51b"/>
-      <stop offset="45%" stop-color="#087b20"/>
-      <stop offset="100%" stop-color="#003c16"/>
-    </linearGradient>
-    <linearGradient id="ffOrange" x1="0" y1="0" x2="0.8" y2="1">
-      <stop offset="0%" stop-color="#ffdf21"/>
-      <stop offset="45%" stop-color="#ff8700"/>
-      <stop offset="100%" stop-color="#ed3d00"/>
-    </linearGradient>
-    <linearGradient id="ffWhite" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="100%" stop-color="#d9e8d9"/>
-    </linearGradient>
-  </defs>
-
-  <symbol id="familyFeastLogo" viewBox="0 0 700 650">
-    <path d="M350 18 C290 -10 235 20 220 65 C160 40 110 90 125 145 L65 205 L95 390 L65 480 L115 555 L350 625 L585 555 L635 480 L605 390 L635 205 L575 145 C590 90 540 40 480 65 C465 20 410 -10 350 18Z"
-      fill="#003c16" stroke="#ff7900" stroke-width="9"/>
-    <path d="M255 135 C210 120 200 65 240 45 C260 8 320 12 350 45 C385 5 445 15 460 55 C505 80 485 135 445 145 L445 180 L255 180Z"
-      fill="url(#ffWhite)" stroke="#12c92c" stroke-width="12"/>
-    <path d="M265 130 C230 125 235 80 265 75 M350 110 C365 65 420 55 450 95"
-      fill="none" stroke="#003c16" stroke-width="12" stroke-linecap="round"/>
-    <path d="M235 260 C145 210 110 155 110 125 C180 140 230 185 260 240Z"
-      fill="url(#ffGreen)" stroke="#20d52c" stroke-width="6"/>
-    <path d="M130 145 Q185 200 235 245" fill="none" stroke="#b5ff80" stroke-width="5"/>
-    <path d="M465 260 C555 210 590 155 590 125 C520 140 470 185 440 240Z"
-      fill="url(#ffGreen)" stroke="#20d52c" stroke-width="6"/>
-    <path d="M570 145 Q515 200 465 245" fill="none" stroke="#b5ff80" stroke-width="5"/>
-    <path d="M150 175 L235 295 M130 120 L165 160 M150 105 L185 145 M170 95 L200 135 M190 100 L215 140"
-      stroke="#f6fff6" stroke-width="12" stroke-linecap="round"/>
-    <path d="M550 175 L465 295" stroke="#f6fff6" stroke-width="15" stroke-linecap="round"/>
-    <ellipse cx="570" cy="115" rx="25" ry="43" transform="rotate(35 570 115)"
-      fill="#f6fff6" stroke="#003c16" stroke-width="6"/>
-    <path d="M220 260 Q350 100 480 260 L480 295 L220 295Z"
-      fill="url(#ffOrange)" stroke="#ff9a00" stroke-width="8"/>
-    <path d="M220 285 Q350 320 480 285 L510 315 Q350 360 190 315Z"
-      fill="url(#ffOrange)" stroke="#ffffff" stroke-width="6"/>
-    <path d="M270 240 Q350 150 430 240" fill="none" stroke="#fff1b3" stroke-width="9" stroke-linecap="round"/>
-    <path d="M85 330 Q350 275 615 330 L605 475 Q350 515 95 475Z"
-      fill="url(#ffGreen)" stroke="#ff7800" stroke-width="10"/>
-    <text x="350" y="415" text-anchor="middle" font-family="Georgia,serif" font-size="91" font-weight="900"
-      fill="url(#ffWhite)" stroke="#003c16" stroke-width="8" paint-order="stroke">FAMILY</text>
-    <text x="350" y="510" text-anchor="middle" font-family="Georgia,serif" font-size="105" font-weight="900"
-      fill="url(#ffOrange)" stroke="#ffffff" stroke-width="5" paint-order="stroke">FEAST</text>
-    <path d="M105 520 Q350 575 595 520 L565 590 Q350 640 135 590Z"
-      fill="url(#ffOrange)" stroke="#ffffff" stroke-width="6"/>
-    <text x="350" y="575" text-anchor="middle" font-family="Arial,sans-serif" font-size="29" font-weight="900"
-      letter-spacing="8" fill="#ffffff">RESTAURANT</text>
-    <path d="M235 610 Q350 640 465 610" fill="none" stroke="#28d72c" stroke-width="8"/>
-  </symbol>
-</svg>
-
-<div id="motionIntro" class="motion-intro finished" aria-hidden="true">
-  <div id="motionMessage"></div>
-</div>
-
-<div id="toast" class="toast" role="status"></div>
-
-<!-- AUTHENTICATION -->
-<main id="authScreen" class="auth-screen">
-
-  <section class="auth-visual">
-    <div class="auth-backdrop"></div>
-
-    <div class="auth-top">
-      <div class="family-feast-brand">
-        <svg class="family-feast-logo" viewBox="0 0 700 650" role="img" aria-label="Family Feast logo">
-          <use href="#familyFeastLogo"></use>
-        </svg>
-      </div>
-    </div>
-
-    <div class="auth-message">
-      <span class="eyebrow">WELCOME TO FAMILY FEAST</span>
-      <h1>Freshly prepared.<br><em>Made with love.</em></h1>
-      <span class="message-accent"></span>
-      <p>Delicious meals, fresh ingredients and unforgettable moments. Bring the taste of happiness to your table.</p>
-    </div>
-
-    <div class="auth-benefits">
-      <div class="auth-benefit">
-        <span class="benefit-icon">✦</span>
-        <div><b>Freshly Made</b><small>Prepared with care</small></div>
-      </div>
-      <div class="auth-benefit">
-        <span class="benefit-icon">♡</span>
-        <div><b>Made for Sharing</b><small>Good food, great moments</small></div>
-      </div>
-      <div class="auth-benefit">
-        <span class="benefit-icon">✓</span>
-        <div><b>Quality Food</b><small>Flavour in every bite</small></div>
-      </div>
-    </div>
-
-    <footer class="auth-foot">
-      © <span class="year">2026</span> Family Feast Restaurant. Good food. Good mood. Always.
-    </footer>
-  </section>
-
-  <section class="auth-panel">
-    <div class="auth-card">
-
-      <div class="auth-mobile-brand">
-        <img src="family-feast-logo.png" alt="Family Feast" onerror="this.style.display='none'">
-        <span>FAMILY <b>FEAST</b></span>
-      </div>
-
-      <div class="auth-heading">
-        <span id="authEyebrow" class="auth-eyebrow">WELCOME BACK</span>
-        <h2 id="authTitle">Sign in to your account</h2>
-        <p id="authDescription">Sign in to discover your next favourite meal.</p>
-      </div>
-
-      <form id="authForm">
-
-        <div class="field" id="nameField" hidden>
-          <label for="fullName">Full Name</label>
-          <input id="fullName" type="text" autocomplete="name" placeholder="Enter your full name">
-        </div>
-
-        <div class="field">
-          <label for="email">Email Address</label>
-          <input id="email" type="email" autocomplete="email" placeholder="Enter your email address" required>
-        </div>
-
-        <div class="field" id="passwordField">
-          <label for="password">Password</label>
-          <div class="password-wrap">
-            <input id="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
-            <button type="button" class="password-toggle"
-              onclick="const p=document.getElementById('password');p.type=p.type==='password'?'text':'password';"
-              aria-label="Show or hide password">◉</button>
-          </div>
-        </div>
-
-        <div id="authOptions" class="auth-options">
-          <label class="remember">
-            <input type="checkbox" id="rememberMe">
-            <span>Remember me</span>
-          </label>
-          <button type="button" id="forgotPassword" class="text-button">Forgot password?</button>
-        </div>
-
-        <button type="submit" id="authSubmit" class="auth-submit">Sign in →</button>
-        <p id="authStatus" class="auth-status" role="status" aria-live="polite"></p>
-
-        <div id="socialDivider" class="auth-divider"><span>OR CONTINUE WITH</span></div>
-
-        <button type="button" id="googleSignIn" class="google-button">
-          <svg class="google-logo" viewBox="0 0 48 48" aria-hidden="true">
-            <path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11c-.5 2.5-1.9 4.6-4 6v5.1h6.5c3.8-3.5 6.1-8.6 6.1-14.8z"/>
-            <path fill="#34A853" d="M24 44c5.4 0 10-1.8 13.3-4.8l-6.5-5.1c-1.8 1.2-4 2-6.8 2-5.2 0-9.6-3.5-11.2-8.2H6.1v5.2C9.4 39.6 16.2 44 24 44z"/>
-            <path fill="#FBBC05" d="M12.8 27.9a12 12 0 0 1 0-7.8v-5.2H6.1a20 20 0 0 0 0 18.2l6.7-5.2z"/>
-            <path fill="#EA4335" d="M24 11.9c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 6 29.4 4 24 4 16.2 4 9.4 8.4 6.1 14.9l6.7 5.2c1.6-4.7 6-8.2 11.2-8.2z"/>
-          </svg>
-          Continue with Google
-        </button>
-
-        <p id="authSwitchText" class="auth-switch">
-          New to Family Feast?
-          <button type="button" id="switchAuth">Create an account</button>
-        </p>
-
-        <p class="auth-terms">By continuing, you agree to use Family Feast responsibly and in accordance with our terms.</p>
-      </form>
-    </div>
-  </section>
-</main>
-
-<!-- MAIN APPLICATION -->
-<main id="appScreen" class="app-screen" hidden>
-
+<body class="public-site">
   <div class="announcement">
     FRESHLY PREPARED, JUST FOR YOU <span>•</span> ORDER ONLINE
   </div>
-
   <header class="header">
-    <a href="#" class="brand">
+    <a href="index.html" class="brand">
       <img src="family-feast-logo.png" alt="Family Feast" onerror="this.style.display='none'">
       <span>FAMILY <b>FEAST</b></span>
     </a>
-
     <nav id="mainNav">
-      <a href="#home" class="active">Home</a>
-      <a href="#menu">Our Menu</a>
-      <a href="#offers">Special Offers</a>
-      <a href="#about">About Us</a>
+      <a href="index.html" class="active">Home</a>
+      <a href="menu.html">Our Menu</a>
+      <a href="offers.html">Special Offers</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
     </nav>
-
     <div class="header-actions">
-      <span id="welcomeUser" class="welcome-user">Welcome</span>
-      <button id="cartOpen" class="cart-button">Basket <b id="cartCount">0</b></button>
-      <button id="logoutButton" class="logout-button">Log out</button>
+      <a href="signin.html" class="logout-button">Sign in</a>
+      <a href="register.html" class="cart-button">Register</a>
       <button id="menuToggle" class="mobile-menu" aria-label="Open navigation">☰</button>
     </div>
   </header>
-
-  <!-- HERO -->
-  <section id="home" class="hero">
-    <div class="hero-copy">
-      <span class="eyebrow">GOOD FOOD. GOOD MOOD.</span>
-      <h1>Good food brings <em>everyone together.</em></h1>
-      <p>Freshly prepared favourites, made with care and served with a generous helping of love.</p>
-      <a href="#menu" class="primary-button">Explore our menu →</a>
-      <div class="promise">
-        <span>✦</span>
-        <div><b>Made fresh, every day</b><small>Quality ingredients. Real flavour.</small></div>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">WELCOME TO FAMILY FEAST</span>
+        <h1>Good food brings <em>everyone together.</em></h1>
+        <p>
+          Discover delicious Nigerian favourites, freshly prepared with care
+          and served with a generous helping of love.
+        </p>
+        <a href="menu.html" class="primary-button">Explore our menu →</a>
+        <div class="promise">
+          <span>✦</span>
+          <div>
+            <b>Made fresh, every day</b>
+            <small>Quality ingredients. Real flavour.</small>
+          </div>
+        </div>
       </div>
-    </div>
-    <div class="hero-image">
-      <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=85" alt="Freshly prepared food">
-    </div>
-  </section>
-
-  <section class="benefits">
-    <div>✦ <b>Freshness you can taste</b></div>
-    <div>✳ <b>Freshly made</b></div>
-    <div>♡ <b>Made for sharing</b></div>
-  </section>
-
-  <!-- FOOD MENU -->
-  <section id="menu" class="section">
-
-    <div class="section-heading">
-      <span class="eyebrow">A LITTLE SOMETHING FOR EVERYONE</span>
-      <h2>Explore our menu</h2>
-      <p>Discover delicious favourites for every craving.</p>
-    </div>
-
-    <div class="food-search">
-      <span class="search-icon">⌕</span>
-      <input type="search" id="foodSearch" placeholder="Search for jollof rice, chicken, snacks..." aria-label="Search meals">
-      <span class="search-hint">Find your favourite</span>
-    </div>
-
-    <!-- CATEGORIES -->
-    <div class="categories">
-      <button class="active" data-category="All">All meals</button>
-      <button data-category="Rice dishes">Rice dishes</button>
-      <button data-category="Swallow & soups">Swallow & soups</button>
-      <button data-category="Grills">Grills</button>
-      <button data-category="Snacks">Snacks & sides</button>
-      <button data-category="Pasta">Pasta</button>
-      <button data-category="Shawarma">Shawarma</button>
-      <button data-category="Drinks">Drinks</button>
-    </div>
-
-    <div class="food-grid">
-
-      <!-- RICE -->
-      <article class="meal" data-category="Rice dishes">
-        <div class="food-image">
-          <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=700&q=85" alt="Smoky jollof rice" loading="lazy">
-          <span>Bestseller</span>
-          <button data-name="Smoky Jollof Rice" data-price="6500" aria-label="Add Smoky Jollof Rice">+</button>
-        </div>
-        <div class="meal-info">
-          <div><h3>Smoky Jollof Rice</h3><p>Rich party-style rice with a smoky finish.</p></div>
-          <b>₦6,500</b>
-        </div>
-      </article>
-
-      <article class="meal" data-category="Rice dishes">
-        <div class="food-image">
-          <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=700&q=85" alt="Vegetable fried rice" loading="lazy">
-          <button data-name="Nigerian Fried Rice" data-price="6000" aria-label="Add Nigerian Fried Rice">+</button>
-        </div>
-        <div class="meal-info">
-          <div><h3>Nigerian Fried Rice</h3><p>Colourful rice with vegetables and seasoning.</p></div>
-          <b>₦6,000</b>
-        </div>
-      </article>
-
-      <article class="meal" data-category="Rice dishes">
-        <div class="food-image">
-          <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=85" alt="Rice and chicken meal" loading="lazy">
-          <span>Popular combo</span>
-          <button data-name="Jollof Rice and Chicken" data-price="8500" aria-label="Add Jollof Rice and Chicken">+</button>
-        </div>
-        <div class="meal-info">
-          <div><h3>Jollof Rice & Chicken</h3><p>Smoky jollof served with seasoned chicken.</p></div>
-          <b>₦8,500</b>
-        </div>
-      </article>
-
-      <article class="meal" data-category="Rice dishes">
-        <div class="food-image">
-          <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=85" alt="Vegetable rice bowl" loading="lazy">
-          <button data-name="Vegetable Rice Bowl" data-price="5500" aria-label="Add Vegetable Rice Bowl">+</button>
-        </div>
-        <div class="meal-info">
-          <div><h3>Vegetable Rice Bowl</h3><p>A colourful rice bowl with fresh vegetables.</p></div>
-          <b>₦5,500</b>
-        </div>
-      </article>
-
-      <!-- SWALLOW AND SOUPS -->
-      <article class="meal" data-category="Swallow & soups">
-        <div class="food-image">
-          <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=85" alt="Soup and traditional meal" loading="lazy">
-          <button data-name="Egusi Soup and Pounded Yam" data-price="8500" aria-label="Add Egusi Soup and Pounded Yam">+</button>
-        </div>
-        <div class="meal-info">
-          <div><h3>Egusi & Pounded Yam</h3><p>Traditional egusi soup with pounded yam.</p></div>
-          <b>₦8,500</b>
-        </div>
-      </article>
-
-      <article class="meal" data-category="Swallow & soups">
-        <div class="food-image">
-          <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=85" alt="Traditional Nigerian soup" loading="lazy">
-          <button data-name="Eba and Ogbono Soup" data-price="7500" aria-label="Add Eba and Ogbono Soup">+</button>
-        </div>
-        <div class="meal-info">
-          <div><h3>Eba & Ogbono Soup</h3><p>Classic Nigerian soup served with eba.</p></div>
-          <b>₦7,500</b>
-        </div>
-      </article>
-
-      <!-- GRILLS -->
-      <article class="meal" data-category="Grills">
-        <div class="food-image">
-          <img src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=700&q=85" alt="Grilled chicken" loading="lazy">
-          <span>Popular</span>
-          <button data-name="Grilled Chicken" data-price="7500" aria-label="Add Grilled Chicken">+</button>
-        </div>
-        <div class="meal-info">
-          <div><h3>Grilled Chicken</h3><p>Juicy chicken with a delicious grilled finish.</p></div>
-          <b>₦7,500</b>
-        </div>
-      </article>
-
-      <article class="meal" data-category="Grills">
-        <div class="food-image">
-          <img src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=700&q=85" alt="Grilled beef" loading="lazy">
-          <button data-name="Beef Suya" data-price="6000" aria-label="Add Beef Suya">+</button>
-        </div>
-        <div class="meal-info">
-          <div><h3>Beef Suya</h3><p>Spiced grilled beef with onions and pepper.</p></div>
-          <b>₦6,000</b>
-        </div>
-      </article>
-
-      <!-- SNACKS -->
-      <article class="meal" data-category="Snacks">
-        <div class="food-image">
-          <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=85" alt="Golden potato fries" loading="lazy">
-          <button data-name="Golden Potato Chips" data-price="2500" aria-label="Add Golden Potato Chips">+</button>
-        </div>
-        <div class="meal-info">
-          <div><h3>Golden Potato Chips</h3><p>Crispy golden fries, perfect for sharing.</p></div>
-          <b>₦2,500</b>
-        </div>
-      </article>
-
-      <article class="meal" data-category="Snacks">
-        <div class="food-image">
-          <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=85" alt="Party snack platter" loading="lazy">
-          <button data-name="Small Chops Platter" data-price="5000" aria-label="Add Small Chops Platter">+</button>
-        </div>
-        <div class="meal-info">
-          <div><h3>Small Chops Platter</h3><p>A tasty selection of party-style finger foods.</p></div>
-          <b>₦5,000</b>
-        </div>
-      </article>
-
-      <!-- PASTA -->
-      <article class="meal" data-category="Pasta">
-        <div class="food-image">
-          <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=700&q=85" alt="Pasta meal" loading="lazy">
-          <button data-name="Stir-Fry Spaghetti" data-price="6500" aria-label="Add Stir-Fry Spaghetti">+</button>
-        </div>
-        <div class="meal-info">
-          <div><h3>Stir-Fry Spaghetti</h3><p>Spaghetti tossed with vegetables and seasoning.</p></div>
-          <b>₦6,500</b>
-        </div>
-      </article>
-
-      <!-- SHAWARMA -->
-      <article class="meal" data-category="Shawarma">
-        <div class="food-image">
-          <img src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=700&q=85" alt="Chicken shawarma wrap" loading="lazy">
-          <span>Customer favourite</span>
-          <button data-name="Chicken Shawarma" data-price="5500" aria-label="Add Chicken Shawarma">+</button>
-        </div>
-        <div class="meal-info">
-          <div><h3>Chicken Shawarma</h3><p>Chicken, vegetables and creamy sauce in a wrap.</p></div>
-          <b>₦5,500</b>
-        </div>
-      </article>
-
-      <!-- DRINKS -->
-      <article class="meal" data-category="Drinks">
-        <div class="food-image">
-          <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=700&q=85" alt="Refreshing fruit drink" loading="lazy">
-          <button data-name="Chilled Fruit Drink" data-price="2000" aria-label="Add Chilled Fruit Drink">+</button>
-        </div>
-        <div class="meal-info">
-          <div><h3>Chilled Fruit Drink</h3><p>A refreshing drink served cold.</p></div>
-          <b>₦2,000</b>
-        </div>
-      </article>
-
-    </div>
-
-    <p class="menu-note">
-      Sample menu only. Prices and availability must be confirmed by Family Feast before real orders are accepted.
-    </p>
-  </section>
-
-  <!-- OFFER -->
-  <section id="offers" class="offer">
-    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=85" alt="Food prepared for sharing" loading="lazy">
-    <div>
-      <span class="eyebrow">MADE WITH LOVE AT FAMILY FEAST</span>
-      <h2>Make room for <em>something delicious.</em></h2>
-      <p>From everyday favourites to special treats, there's always a reason to gather around good food.</p>
-      <a href="#menu">Find your favourite →</a>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about" class="section about">
-    <div>
-      <span class="eyebrow">WELCOME TO OUR TABLE</span>
-      <h2>More than a meal. <em>It's a family feeling.</em></h2>
-    </div>
-    <p>At Family Feast, we believe good food makes everyday moments special. We're here to serve satisfying meals, warm hospitality and a simple way to enjoy your favourites.</p>
-  </section>
-
-  <!-- FOOTER -->
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=85" alt="Freshly prepared food">
+      </div>
+    </section>
+    <section class="benefits">
+      <div>✦ <b>Freshness you can taste</b></div>
+      <div>✳ <b>Freshly made</b></div>
+      <div>♡ <b>Made for sharing</b></div>
+    </section>
+    <section class="section home-featured">
+      <div class="section-heading">
+        <span class="eyebrow">A TASTE OF FAMILY FEAST</span>
+        <h2>Good food, great moments.</h2>
+        <p>Explore some of the delicious meals waiting for you.</p>
+      </div>
+      <div class="home-food-grid">
+        <article class="home-food-card">
+          <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=700&q=85" alt="Jollof rice">
+          <div>
+            <h3>Smoky Jollof Rice</h3>
+            <p>A Nigerian favourite, full of flavour.</p>
+          </div>
+        </article>
+        <article class="home-food-card">
+          <img src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=700&q=85" alt="Grilled chicken">
+          <div>
+            <h3>Grilled Chicken</h3>
+            <p>Juicy, delicious and freshly prepared.</p>
+          </div>
+        </article>
+        <article class="home-food-card">
+          <img src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=700&q=85" alt="Chicken shawarma">
+          <div>
+            <h3>Chicken Shawarma</h3>
+            <p>A tasty treat for any time of day.</p>
+          </div>
+        </article>
+      </div>
+      <div class="home-menu-link">
+        <a href="menu.html" class="primary-button">View the full menu →</a>
+      </div>
+    </section>
+    <section class="home-order-banner">
+      <div>
+        <span class="eyebrow">YOUR NEXT DELICIOUS MEAL</span>
+        <h2>Good food is just a few clicks away.</h2>
+        <p>Explore our menu and discover something delicious today.</p>
+        <a href="menu.html" class="primary-button">Order your favourites →</a>
+      </div>
+    </section>
+  </main>
   <footer class="site-footer">
-    <div class="brand"><span>FAMILY <b>FEAST</b></span></div>
+    <div class="brand">
+      <span>FAMILY <b>FEAST</b></span>
+    </div>
     <p>Good food. Good mood. Always.</p>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="signin.html">Sign in</a>
+    </div>
     <small>© <span class="year">2026</span> Family Feast Restaurant. All rights reserved.</small>
   </footer>
-
-  <!-- BASKET DRAWER -->
-  <div id="drawer" class="drawer">
-    <div id="drawerClose" class="drawer-shade"></div>
-    <aside>
-      <div class="drawer-head">
-        <h2>Your basket</h2>
-        <button id="cartClose" aria-label="Close basket">×</button>
-      </div>
-      <div id="cartItems" class="cart-items">
-        <p>Your basket is waiting for something delicious.</p>
-      </div>
-      <div class="total">
-        <span>Total</span>
-        <b id="cartTotal">₦0</b>
-      </div>
-      <button id="checkout" class="primary-button checkout-button">Continue to checkout →</button>
-      <small>Online payment and delivery will be connected in the next stage.</small>
-    </aside>
-  </div>
-
-</main>
-
-<!-- LOAD LOCATION BEFORE MAIN APP -->
-<script src="delivery-location.js"></script>
-<script src="app.js"></script>
-
+  <script>
+    document.querySelectorAll(".year").forEach(el => {
+      el.textContent = new Date().getFullYear();
+    });
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNav = document.getElementById("mainNav");
+    menuToggle.addEventListener("click", () => {
+      mainNav.classList.toggle("mobile-open");
+    });
+  </script>
 </body>
 </html>
