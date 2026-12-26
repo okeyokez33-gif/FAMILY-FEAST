@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#174b32">
+  <title>Our Menu | Family Feast</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .menu-intro {
+      padding: 55px 7% 35px;
+      background: #f4f8f2;
+      text-align: center;
+    }
+    .menu-intro h1 {
+      margin-top: 12px;
+      color: #174b32;
+      font: 800 clamp(35px,5vw,55px) "Playfair Display",serif;
+    }
+    .menu-intro p {
+      margin: 12px auto 0;
+      color: #78847a;
+      font-size: 13px;
+    }
+    .menu-content {
+      padding: 35px 7% 75px;
+    }
+    .menu-toolbar {
+      max-width: 850px;
+      margin: 0 auto 28px;
+    }
+    .menu-search {
+      width: 100%;
+      height: 58px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid #e3ebe2;
+      border-radius: 12px;
+      background: white;
+      box-shadow: 0 8px 25px rgba(20,60,30,.06);
+    }
+    .menu-search span {
+      color: #174b32;
+      font-size: 24px;
+    }
+    .menu-search input {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      outline: none;
+      background: transparent;
+      color: #17251c;
+      font-size: 13px;
+    }
+    .menu-categories {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 25px 0 35px;
+    }
+    .menu-categories button {
+      padding: 11px 17px;
+      border: 1px solid #e3eae2;
+      border-radius: 30px;
+      background: white;
+      color: #637368;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .menu-categories button.active,
+    .menu-categories button:hover {
+      color: white;
+      background: #174b32;
+      border-color: #174b32;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(4,minmax(0,1fr));
+      gap: 25px;
+    }
+    .menu-card {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid #edf0eb;
+      border-radius: 13px;
+      background: white;
+      box-shadow: 0 7px 25px rgba(20,50,30,.045);
+      transition: transform .25s,box-shadow .25s;
+    }
+    .menu-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(20,50,30,.10);
+    }
+    .menu-card[hidden] {
+      display: none !important;
+    }
+    .menu-card-image {
+      height: 205px;
+      position: relative;
+      overflow: hidden;
+      background: #edf1eb;
+    }
+    .menu-card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .4s;
+    }
+    .menu-card:hover .menu-card-image img {
+      transform: scale(1.06);
+    }
+    .menu-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 7px 10px;
+      border-radius: 5px;
+      background: #174b32;
+      color: white;
+      font-size: 9px;
+      font-weight: 800;
+    }
+    .menu-card-body {
+      padding: 16px;
+    }
+    .menu-card-body h3 {
+      color: #174b32;
+      font-size: 14px;
+    }
+    .menu-card-body p {
+      min-height: 34px;
+      margin-top: 7px;
+      color: #879087;
+      font-size: 10px;
+      line-height: 1.7;
+    }
+    .menu-card-bottom {
+      margin-top: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .menu-price {
+      color: #e65f0c;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .add-meal {
+      width: 36px;
+      height: 36px;
+      border: 0;
+      border-radius: 50%;
+      background: #f47b20;
+      color: white;
+      font-size: 23px;
+      font-weight: 500;
+    }
+    .add-meal:hover {
+      background: #174b32;
+    }
+    .empty-menu {
+      display: none;
+      padding: 40px 15px;
+      color: #78847a;
+      text-align: center;
+      font-size: 13px;
+    }
+    .menu-cart-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      z-index: 40;
+      width: min(470px,92%);
+      padding: 13px 17px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-radius: 12px;
+      background: #174b32;
+      color: white;
+      box-shadow: 0 12px 35px rgba(0,0,0,.2);
+      transform: translateX(-50%);
+    }
+    .menu-cart-bar.visible {
+      display: flex;
+    }
+    .menu-cart-bar strong {
+      font-size: 12px;
+    }
+    .menu-cart-bar small {
+      display: block;
+      margin-top: 3px;
+      color: #d8e9d9;
+      font-size: 10px;
+    }
+    .menu-cart-bar button {
+      padding: 11px 15px;
+      border: 0;
+      border-radius: 7px;
+      background: #f47b20;
+      color: white;
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .menu-notice {
+      position: fixed;
+      left: 50%;
+      bottom: 85px;
+      z-index: 50;
+      padding: 12px 18px;
+      border-radius: 8px;
+      background: #17251c;
+      color: white;
+      font-size: 11px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%,10px);
+      transition: .2s;
+    }
+    .menu-notice.show {
+      opacity: 1;
+      transform: translate(-50%,0);
+    }
+    @media(max-width:1050px) {
+      .menu-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    }
+    @media(max-width:700px) {
+      .menu-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px; }
+      .menu-card-image { height: 145px; }
+      .menu-card-body { padding: 11px; }
+      .menu-card-body h3 { font-size: 11px; }
+      .menu-card-body p { font-size: 9px; }
+      .menu-price { font-size: 11px; }
+      .menu-intro { padding: 38px 5% 27px; }
+      .menu-content { padding: 25px 5% 90px; }
+      .menu-categories { gap: 7px; }
+      .menu-categories button { padding: 9px 11px; font-size: 9px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">
+    FRESHLY PREPARED, JUST FOR YOU <span>•</span> ORDER ONLINE
+  </div>
+  <header class="header">
+    <a href="index.html" class="brand">
+      <img src="family-feast-logo.png" alt="Family Feast" onerror="this.style.display='none'">
+      <span>FAMILY <b>FEAST</b></span>
+    </a>
+    <nav id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="menu.html" class="active">Our Menu</a>
+      <a href="offers.html">Special Offers</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a href="signin.html" class="logout-button">Sign in</a>
+      <a href="register.html" class="cart-button">Register</a>
+      <button id="menuToggle" class="mobile-menu" aria-label="Open navigation">☰</button>
+    </div>
+  </header>
+  <main>
+    <section class="menu-intro">
+      <span class="eyebrow">MADE FRESH WITH LOVE</span>
+      <h1>Explore our menu</h1>
+      <p>Discover something delicious for every craving.</p>
+    </section>
+    <section class="menu-content">
+      <div class="menu-toolbar">
+        <div class="menu-search">
+          <span>⌕</span>
+          <input id="mealSearch" type="search" placeholder="Search jollof rice, chicken, shawarma...">
+        </div>
+      </div>
+      <div class="menu-categories">
+        <button class="active" data-category="All">All meals</button>
+        <button data-category="Rice dishes">Rice dishes</button>
+        <button data-category="Swallow & soups">Swallow & soups</button>
+        <button data-category="Grills">Grills</button>
+        <button data-category="Snacks">Snacks & sides</button>
+        <button data-category="Pasta">Pasta</button>
+        <button data-category="Shawarma">Shawarma</button>
+        <button data-category="Drinks">Drinks</button>
+      </div>
+      <div class="menu-grid" id="menuGrid">
+        <article class="menu-card" data-category="Rice dishes" data-name="Smoky Jollof Rice">
+          <div class="menu-card-image">
+            <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=700&q=85" alt="Smoky jollof rice" loading="lazy">
+            <span class="menu-tag">Bestseller</span>
+          </div>
+          <div class="menu-card-body">
+            <h3>Smoky Jollof Rice</h3>
+            <p>Rich Nigerian party-style rice with a smoky finish.</p>
+            <div class="menu-card-bottom">
+              <span class="menu-price">₦6,500</span>
+              <button class="add-meal" data-name="Smoky Jollof Rice" data-price="6500" aria-label="Add Smoky Jollof Rice">+</button>
+            </div>
+          </div>
+        </article>
+        <article class="menu-card" data-category="Rice dishes" data-name="Nigerian Fried Rice">
+          <div class="menu-card-image">
+            <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=700&q=85" alt="Fried rice" loading="lazy">
+          </div>
+          <div class="menu-card-body">
+            <h3>Nigerian Fried Rice</h3>
+            <p>Colourful rice with vegetables and seasoning.</p>
+            <div class="menu-card-bottom">
+              <span class="menu-price">₦6,000</span>
+              <button class="add-meal" data-name="Nigerian Fried Rice" data-price="6000">+</button>
+            </div>
+          </div>
+        </article>
+        <article class="menu-card" data-category="Rice dishes" data-name="Jollof Rice and Chicken">
+          <div class="menu-card-image">
+            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=85" alt="Rice meal" loading="lazy">
+            <span class="menu-tag">Popular combo</span>
+          </div>
+          <div class="menu-card-body">
+            <h3>Jollof Rice & Chicken</h3>
+            <p>Smoky jollof served with seasoned chicken.</p>
+            <div class="menu-card-bottom">
+              <span class="menu-price">₦8,500</span>
+              <button class="add-meal" data-name="Jollof Rice and Chicken" data-price="8500">+</button>
+            </div>
+          </div>
+        </article>
+        <article class="menu-card" data-category="Rice dishes" data-name="Vegetable Rice Bowl">
+          <div class="menu-card-image">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=85" alt="Vegetable rice bowl" loading="lazy">
+          </div>
+          <div class="menu-card-body">
+            <h3>Vegetable Rice Bowl</h3>
+            <p>A colourful bowl with fresh vegetables.</p>
+            <div class="menu-card-bottom">
+              <span class="menu-price">₦5,500</span>
+              <button class="add-meal" data-name="Vegetable Rice Bowl" data-price="5500">+</button>
+            </div>
+          </div>
+        </article>
+        <article class="menu-card" data-category="Swallow & soups" data-name="Egusi Soup and Pounded Yam">
+          <div class="menu-card-image">
+            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=85" alt="Traditional soup meal" loading="lazy">
+          </div>
+          <div class="menu-card-body">
+            <h3>Egusi & Pounded Yam</h3>
+            <p>Traditional egusi soup with pounded yam.</p>
+            <div class="menu-card-bottom">
+              <span class="menu-price">₦8,500</span>
+              <button class="add-meal" data-name="Egusi Soup and Pounded Yam" data-price="8500">+</button>
+            </div>
+          </div>
+        </article>
+        <article class="menu-card" data-category="Swallow & soups" data-name="Eba and Ogbono Soup">
+          <div class="menu-card-image">
+            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=85" alt="Ogbono soup meal" loading="lazy">
+          </div>
+          <div class="menu-card-body">
+            <h3>Eba & Ogbono Soup</h3>
+            <p>Classic Nigerian soup served with eba.</p>
+            <div class="menu-card-bottom">
+              <span class="menu-price">₦7,500</span>
+              <button class="add-meal" data-name="Eba and Ogbono Soup" data-price="7500">+</button>
+            </div>
+          </div>
+        </article>
+        <article class="menu-card" data-category="Grills" data-name="Grilled Chicken">
+          <div class="menu-card-image">
+            <img src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=700&q=85" alt="Grilled chicken" loading="lazy">
+            <span class="menu-tag">Popular</span>
+          </div>
+          <div class="menu-card-body">
+            <h3>Grilled Chicken</h3>
+            <p>Juicy chicken with a delicious grilled finish.</p>
+            <div class="menu-card-bottom">
+              <span class="menu-price">₦7,500</span>
+              <button class="add-meal" data-name="Grilled Chicken" data-price="7500">+</button>
+            </div>
+          </div>
+        </article>
+        <article class="menu-card" data-category="Grills" data-name="Beef Suya">
+          <div class="menu-card-image">
+            <img src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=700&q=85" alt="Grilled beef" loading="lazy">
+          </div>
+          <div class="menu-card-body">
+            <h3>Beef Suya</h3>
+            <p>Spiced grilled beef with onions and pepper.</p>
+            <div class="menu-card-bottom">
+              <span class="menu-price">₦6,000</span>
+              <button class="add-meal" data-name="Beef Suya" data-price="6000">+</button>
+            </div>
+          </div>
+        </article>
+        <article class="menu-card" data-category="Snacks" data-name="Golden Potato Chips">
+          <div class="menu-card-image">
+            <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=85" alt="Golden potato fries" loading="lazy">
+          </div>
+          <div class="menu-card-body">
+            <h3>Golden Potato Chips</h3>
+            <p>Crispy golden fries, perfect for sharing.</p>
+            <div class="menu-card-bottom">
+              <span class="menu-price">₦2,500</span>
+              <button class="add-meal" data-name="Golden Potato Chips" data-price="2500">+</button>
+            </div>
+          </div>
+        </article>
+        <article class="menu-card" data-category="Snacks" data-name="Small Chops Platter">
+          <div class="menu-card-image">
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=85" alt="Party snack platter" loading="lazy">
+          </div>
+          <div class="menu-card-body">
+            <h3>Small Chops Platter</h3>
+            <p>A tasty selection of party-style finger foods.</p>
+            <div class="menu-card-bottom">
+              <span class="menu-price">₦5,000</span>
+              <button class="add-meal" data-name="Small Chops Platter" data-price="5000">+</button>
+            </div>
+          </div>
+        </article>
+        <article class="menu-card" data-category="Pasta" data-name="Stir Fry Spaghetti">
+          <div class="menu-card-image">
+            <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=700&q=85" alt="Pasta" loading="lazy">
+          </div>
+          <div class="menu-card-body">
+            <h3>Stir-Fry Spaghetti</h3>
+            <p>Spaghetti tossed with vegetables and seasoning.</p>
+            <div class="menu-card-bottom">
+              <span class="menu-price">₦6,500</span>
+              <button class="add-meal" data-name="Stir-Fry Spaghetti" data-price="6500">+</button>
+            </div>
+          </div>
+        </article>
+        <article class="menu-card" data-category="Shawarma" data-name="Chicken Shawarma">
+          <div class="menu-card-image">
+            <img src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=700&q=85" alt="Chicken shawarma" loading="lazy">
+            <span class="menu-tag">Customer favourite</span>
+          </div>
+          <div class="menu-card-body">
+            <h3>Chicken Shawarma</h3>
+            <p>Chicken, vegetables and creamy sauce in a wrap.</p>
+            <div class="menu-card-bottom">
+              <span class="menu-price">₦5,500</span>
+              <button class="add-meal" data-name="Chicken Shawarma" data-price="5500">+</button>
+            </div>
+          </div>
+        </article>
+        <article class="menu-card" data-category="Drinks" data-name="Chilled Fruit Drink">
+          <div class="menu-card-image">
+            <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=700&q=85" alt="Fruit drink" loading="lazy">
+          </div>
+          <div class="menu-card-body">
+            <h3>Chilled Fruit Drink</h3>
+            <p>A refreshing drink served cold.</p>
+            <div class="menu-card-bottom">
+              <span class="menu-price">₦2,000</span>
+              <button class="add-meal" data-name="Chilled Fruit Drink" data-price="2000">+</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div id="emptyMenu" class="empty-menu">
+        No meals found. Try another search.
+      </div>
+      <p style="margin-top:30px;text-align:center;color:#929b93;font-size:10px;">
+        Sample menu and prices. Final items and prices must be confirmed by Family Feast.
+      </p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="brand"><span>FAMILY <b>FEAST</b></span></div>
+    <p>Good food. Good mood. Always.</p>
+    <small>© <span class="year">2026</span> Family Feast Restaurant.</small>
+  </footer>
+  <div id="cartBar" class="menu-cart-bar">
+    <div>
+      <strong id="cartCount">0 items selected</strong>
+      <small id="cartTotal">₦0</small>
+    </div>
+    <button id="continueOrder">Continue to order →</button>
+  </div>
+  <div id="menuNotice" class="menu-notice"></div>
+  <script>
+    document.querySelectorAll(".year").forEach(el => {
+      el.textContent = new Date().getFullYear();
+    });
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNav = document.getElementById("mainNav");
+    menuToggle.addEventListener("click", () => {
+      mainNav.classList.toggle("mobile-open");
+    });
+    const cards = [...document.querySelectorAll(".menu-card")];
+    const categoryButtons = [...document.querySelectorAll(".menu-categories button")];
+    const search = document.getElementById("mealSearch");
+    const emptyMenu = document.getElementById("emptyMenu");
+    let activeCategory = "All";
+    let basket = [];
+    function filterMenu() {
+      const term = search.value.trim().toLowerCase();
+      let visible = 0;
+      cards.forEach(card => {
+        const matchesCategory =
+          activeCategory === "All" ||
+          card.dataset.category === activeCategory;
+        const matchesSearch =
+          card.dataset.name.toLowerCase().includes(term) ||
+          card.textContent.toLowerCase().includes(term);
+        const show = matchesCategory && matchesSearch;
+        card.hidden = !show;
+        if (show) visible++;
+      });
+      emptyMenu.style.display = visible ? "none" : "block";
+    }
+    categoryButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        categoryButtons.forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        activeCategory = button.dataset.category;
+        filterMenu();
+      });
+    });
+    search.addEventListener("input", filterMenu);
+    function formatMoney(amount) {
+      return "₦" + amount.toLocaleString("en-NG");
+    }
+    function renderBasket() {
+      const count = basket.reduce((sum,item) => sum + item.qty,0);
+      const total = basket.reduce((sum,item) => sum + item.price * item.qty,0);
+      document.getElementById("cartCount").textContent =
+        count + (count === 1 ? " item selected" : " items selected");
+      document.getElementById("cartTotal").textContent = formatMoney(total);
+      document.getElementById("cartBar").classList.toggle("visible",count > 0);
+      localStorage.setItem("familyFeastBasket",JSON.stringify(basket));
+    }
+    document.querySelectorAll(".add-meal").forEach(button => {
+      button.addEventListener("click",() => {
+        const name = button.dataset.name;
+        const price = Number(button.dataset.price);
+        const existing = basket.find(item => item.name === name);
+        if (existing) {
+          existing.qty++;
+        } else {
+          basket.push({name,price,qty:1});
+        }
+        renderBasket();
+        const notice = document.getElementById("menuNotice");
+        notice.textContent = name + " added to your basket.";
+        notice.classList.add("show");
+        clearTimeout(window.menuNoticeTimer);
+        window.menuNoticeTimer = setTimeout(() => {
+          notice.classList.remove("show");
+        },2200);
+      });
+    });
+    document.getElementById("continueOrder").addEventListener("click",() => {
+      localStorage.setItem("familyFeastReturnTo","checkout");
+      window.location.href = "signin.html";
+    });
+    renderBasket();
+  </script>
+</body>
+</html>
