@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In | Family Feast</title>
+  <meta name="theme-color" content="#123d2b">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.105.0"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: #f7f8f3;
+      color: #183b2b;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      padding: 22px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: white;
+      border-bottom: 1px solid #e9eee8;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 21px;
+      font-weight: 900;
+      color: #17472f;
+      text-decoration: none;
+    }
+    .brand img {
+      width: 45px;
+      height: 45px;
+      object-fit: contain;
+    }
+    .back {
+      color: #17472f;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    main {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 45px 18px;
+    }
+    .login-card {
+      background: white;
+      width: 100%;
+      max-width: 440px;
+      padding: 38px;
+      border-radius: 22px;
+      box-shadow: 0 15px 50px rgba(20, 55, 35, .08);
+    }
+    .eyebrow {
+      color: #e17a24;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+    .intro {
+      color: #718075;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin: 17px 0 8px;
+    }
+    input {
+      width: 100%;
+      padding: 15px;
+      border: 1px solid #dce5dc;
+      border-radius: 10px;
+      outline: none;
+      font-size: 15px;
+      background: #fbfcfa;
+    }
+    input:focus {
+      border-color: #28794d;
+      box-shadow: 0 0 0 3px rgba(40, 121, 77, .10);
+    }
+    button {
+      border: 0;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .submit {
+      width: 100%;
+      padding: 16px;
+      margin-top: 25px;
+      background: #17472f;
+      color: white;
+      border-radius: 10px;
+    }
+    .submit:hover { background: #22633f; }
+    .submit:disabled { opacity: .65; cursor: wait; }
+    .forgot {
+      display: block;
+      text-align: right;
+      margin-top: 13px;
+      color: #28794d;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .message {
+      display: none;
+      margin-top: 18px;
+      padding: 13px;
+      border-radius: 9px;
+      font-size: 13px;
+      line-height: 1.5;
+      background: #edf7ee;
+      color: #21623a;
+    }
+    .message.error {
+      background: #fff0ed;
+      color: #b33b2d;
+    }
+    .register {
+      text-align: center;
+      margin-top: 25px;
+      color: #718075;
+      font-size: 14px;
+    }
+    .register a {
+      color: #e17a24;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    footer {
+      text-align: center;
+      padding: 22px;
+      color: #879187;
+      font-size: 12px;
+    }
+    @media(max-width: 480px) {
+      .login-card { padding: 27px 22px; }
+      h1 { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html">
+    <img src="family-feast-logo.png" alt="Family Feast logo"
+      onerror="this.style.display='none'">
+    FAMILY FEAST
+  </a>
+  <a class="back" href="menu.html">Back to menu</a>
+</header>
+<main>
+  <section class="login-card">
+    <div class="eyebrow">WELCOME BACK</div>
+    <h1 id="heading">Sign in to your account</h1>
+    <p class="intro" id="intro">
+      Sign in to continue with your Family Feast order.
+    </p>
+    <form id="loginForm">
+      <label for="email">Email address</label>
+      <input id="email" type="email" placeholder="you@example.com"
+        autocomplete="email" required>
+      <div id="passwordArea">
+        <label for="password">Password</label>
+        <input id="password" type="password"
+          placeholder="Enter your password"
+          autocomplete="current-password" required>
+      </div>
+      <button class="submit" id="submitButton" type="submit">
+        Sign in →
+      </button>
+    </form>
+    <a href="#" class="forgot" id="forgotLink">Forgot password?</a>
+    <div class="message" id="message" role="status" aria-live="polite"></div>
+    <div class="register">
+      New to Family Feast?
+      <a href="register.html">Create an account</a>
+    </div>
+  </section>
+</main>
+<footer>
+  © <span id="year"></span> Family Feast. Good food, shared with love.
+</footer>
+<script>
+(() => {
+  const SUPABASE_URL = "https://bwgtquozqfdghqaoittn.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_k9FmOmLoywAJRAF3GDqJmA_eNEmlfDx";
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  const form = document.getElementById("loginForm");
+  const email = document.getElementById("email");
+  const password = document.getElementById("password");
+  const button = document.getElementById("submitButton");
+  const message = document.getElementById("message");
+  const forgot = document.getElementById("forgotLink");
+  document.getElementById("year").textContent = new Date().getFullYear();
+  function showMessage(text, error = false) {
+    message.textContent = text;
+    message.className = "message" + (error ? " error" : "");
+    message.style.display = "block";
+  }
+  function setBusy(busy) {
+    button.disabled = busy;
+    button.textContent = busy ? "Please wait…" : "Sign in →";
+  }
+  async function redirectAfterLogin() {
+    const destination = localStorage.getItem("familyFeastReturnTo");
+    if (destination === "checkout") {
+      localStorage.removeItem("familyFeastReturnTo");
+    }
+    window.location.href = "menu.html";
+  }
+  db.auth.getSession().then(({ data }) => {
+    if (data.session) redirectAfterLogin();
+  });
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    showMessage("");
+    setBusy(true);
+    try {
+      const { data, error } = await db.auth.signInWithPassword({
+        email: email.value.trim(),
+        password: password.value
+      });
+      if (error) throw error;
+      if (data.user) {
+        showMessage("Sign in successful. Welcome back!");
+        await redirectAfterLogin();
+      }
+    } catch (error) {
+      showMessage(error.message || "Unable to sign in. Please try again.", true);
+    } finally {
+      setBusy(false);
+    }
+  });
+  forgot.addEventListener("click", async event => {
+    event.preventDefault();
+    if (!email.value.trim()) {
+      showMessage("Enter your email address first.", true);
+      email.focus();
+      return;
+    }
+    forgot.textContent = "Sending…";
+    try {
+      const { error } = await db.auth.resetPasswordForEmail(
+        email.value.trim(),
+        { redirectTo: window.location.origin + "/signin.html" }
+      );
+      if (error) throw error;
+      showMessage("Password reset instructions have been sent to your email.");
+    } catch (error) {
+      showMessage(error.message || "Could not send the reset email.", true);
+    } finally {
+      forgot.textContent = "Forgot password?";
+    }
+  });
+})();
+</script>
+</body>
+</html>
